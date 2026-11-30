@@ -199,15 +199,15 @@ try:
     digits = load_digits()
     Xd_tr, Xd_te, yd_tr, yd_te = train_test_split(digits.data / 16, digits.target, test_size=0.3, random_state=0)
     dnet = MLPClassifier(hidden_layer_sizes=(64,), max_iter=1000, random_state=0).fit(Xd_tr, yd_tr)
-    pred = dnet.predict(Xd_te)
-    wrong = np.where(pred != ___)[0]
+    pred = dnet.___(Xd_te)
+    wrong = np.where(pred != yd_te)[0]
     fig, axes = plt.subplots(1, 8, figsize=(12, 2))
     for ax, k in zip(axes, wrong[:8]):
         ax.imshow(Xd_te[k].reshape(8, 8), cmap="gray_r"); ax.set_title(f"true {yd_te[k]}, said {pred[k]}", fontsize=9)
         ax.axis("off")
     plt.tight_layout(); plt.savefig(HERE / "step-8.png"); plt.close()
     print("test accuracy:", round(dnet.score(Xd_te, yd_te), 3), "  mistakes:", len(wrong), "of", len(yd_te))
-    check(8, len(wrong), 11, "Compare the predictions with the true digits: yd_te",
+    check(8, len(wrong), 11, "The verb that gives the model's answers for new data: predict",
           "A few mistakes out of 540, and most of them you would hesitate on too: 8 × 8 pixels is very little.")
 except Exception as e:
     stuck(8, e)
