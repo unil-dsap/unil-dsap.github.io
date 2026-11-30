@@ -1,0 +1,22 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Files</title>
+<style>
+:root { --bg:#fff; --ink:#1b2233; --muted:#5b6478; --link:#0b4fb3; --code:#f4f6f8; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#11151d; --ink:#e8ecf3; --muted:#9aa5b8; --link:#8ab4ff; --code:#1a2130; } }
+:root[data-theme="dark"] { --bg:#11151d; --ink:#e8ecf3; --muted:#9aa5b8; --link:#8ab4ff; --code:#1a2130; }
+body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.55 -apple-system,"Helvetica Neue",Arial,sans-serif; padding:0 16px 48px }
+.wrap { max-width:760px; margin:0 auto } h1 { font-size:24px; margin:28px 0 4px } h2 { font-size:18px; margin:24px 0 6px }
+a { color:var(--link) } .kb, p.note { color:var(--muted); font-size:14px } code { background:var(--code); padding:1px 5px; border-radius:4px }
+.big { display:inline-block; margin:10px 0; padding:8px 14px; border:1px solid var(--link); border-radius:6px; text-decoration:none; font-weight:600 }
+</style></head><body><div class="wrap">
+<h1>Session 6: files</h1>
+<p class="note">The files you run in this session. Keep each folder together: the scripts read the data files next to them.</p>
+<a class="big" href="week-06-files.zip" download>Download everything (zip)</a>
+<h2>Lecture scripts</h2><ul><li><a href="demo/README.md" download>README.md</a> <span class="kb">1 KB</span></li><li><a href="demo/frame.py" download>frame.py</a> <span class="kb">1 KB</span></li><li><a href="demo/ledger.csv" download>ledger.csv</a> <span class="kb">1 KB</span></li><li><a href="demo/report.csv" download>report.csv</a> <span class="kb">1 KB</span></li><li><a href="demo/report.py" download>report.py</a> <span class="kb">1 KB</span></li><li><a href="demo/report.txt" download>report.txt</a> <span class="kb">1 KB</span></li></ul>
+<h2>Workshop</h2><ul><li><a href="workshop/exercises.py" download>exercises.py</a> <span class="kb">7 KB</span></li><li><a href="workshop/practice.py" download>practice.py</a> <span class="kb">2 KB</span></li></ul>
+<h2>How to run them without Nuvolos</h2>
+<ol>
+<li><b>On your laptop</b> (Python 3 with pandas, scikit-learn and matplotlib): unzip, open the folder in VS Code, open the script, press ▷.</li>
+<li><b>In Google Colab</b> (nothing to install): open <a href="https://colab.research.google.com">colab.research.google.com</a>, create a notebook, click the folder icon on the left and upload the files of ONE folder. In a cell, type <code>%run workshop.py</code> (or the name of the lecture script) and press ▷. Pictures appear in the same folder.</li>
+</ol>
+</div></body></html>
