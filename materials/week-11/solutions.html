@@ -1,0 +1,192 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Solutions — session 11</title>
+<style>
+:root { --bg:#fff; --ink:#1b2233; --muted:#5b6478; --code:#f4f6f8; --mark:#ffe58f; --step:#0b4fb3; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#11151d; --ink:#e8ecf3; --muted:#9aa5b8; --code:#1a2130; --mark:#7a5d00; --step:#8ab4ff; } }
+:root[data-theme="dark"] { --bg:#11151d; --ink:#e8ecf3; --muted:#9aa5b8; --code:#1a2130; --mark:#7a5d00; --step:#8ab4ff; }
+body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.5 -apple-system,"Helvetica Neue",Arial,sans-serif; padding:0 16px 48px }
+.wrap { max-width:900px; margin:0 auto }
+h1 { font-size:24px; margin:28px 0 6px } p { color:var(--muted) }
+pre { background:var(--code); padding:14px 16px; border-radius:6px; overflow-x:auto; font:13.5px/1.5 Menlo,Consolas,monospace }
+mark { background:var(--mark); color:inherit; padding:0 2px; border-radius:3px }
+.step { color:var(--step); font-weight:700 }
+</style></head><body><div class="wrap">
+<h1>Session 11 workshop: what is in the news, if nobody tells us?: solutions</h1>
+<p>The solved steps. Each <mark>highlighted</mark> piece is what went in a <code>___</code> blank.
+Run the file with these answers and every step prints ✓ with what the result means.</p>
+<pre><span class="step"># ── Step 1: load the sentences and their embeddings ───────────────────</span>
+# We keep the labels aside: the methods never see them. We look at them
+# only in step 8, to check what was found.
+try:
+    news = pd.read_csv(HERE / &quot;phrasebank.csv&quot;)
+    E = np.<mark title="the blank">load</mark>(HERE / &quot;embeddings.npy&quot;)
+    E = E / np.linalg.norm(E, axis=1, keepdims=True)     # every sentence on the unit sphere: distance = meaning
+    print(len(news), &quot;sentences;&quot;, E.shape[1], &quot;numbers per sentence&quot;)
+    check(1, E.shape, (2264, 768), &quot;Which numpy function reads a .npy file?&quot;,
+          &quot;2,264 points in a space with 768 axes. Nobody can look at that directly.&quot;)
+except Exception as e:
+    stuck(1, e)
+
+
+<span class="step"># ── Step 2: PCA, how much does each direction explain? ────────────────</span>
+try:
+    pca = PCA().<mark title="the blank">fit</mark>(E)
+    share = pca.explained_variance_ratio_
+    print(&quot;first 5 components explain:&quot;, (100 * share[:5]).round(1), &quot;%&quot;)
+    n50 = int(np.searchsorted(share.cumsum(), 0.5)) + 1
+    print(&quot;components needed for 50 % of the spread:&quot;, n50)
+    check(2, n50, 44, &quot;The scikit-learn verb that learns from the data.&quot;,
+          &quot;PC1 explains only about 7 %, and half of the spread needs dozens of components. Unlike the stocks &quot;
+          &quot;(PC1 = the market), meaning is spread over many directions: we will group in all 768, and use PCA only to draw.&quot;)
+except Exception as e:
+    stuck(2, e)
+
+
+<span class="step"># ── Step 3: agglomerative clustering, 10 topics ───────────────────────</span>
+# Start with every sentence alone; repeatedly merge the two closest groups
+# (Ward: the merge that adds the least spread), until 10 groups are left.
+try:
+    agg = AgglomerativeClustering(n_clusters=10, linkage=&quot;ward&quot;)
+    topic = agg.<mark title="the blank">fit_predict</mark>(E)
+    sizes = pd.Series(topic).value_counts()
+    print(&quot;sentences per topic:&quot;, sizes.to_dict())
+    check(3, int(sizes.max()), 849, &quot;fit and predict in one call: fit_predict&quot;,
+          &quot;Ten topics, from one big group of general company news down to a few dozen sentences each.&quot;)
+except Exception as e:
+    stuck(3, e)
+
+
+<span class="step"># ── Step 4: the linkage decides ───────────────────────────────────────</span>
+# Same data, but merge by AVERAGE distance instead of Ward.
+try:
+    avg = AgglomerativeClustering(n_clusters=10, linkage=<mark title="the blank">&quot;average&quot;</mark>, metric=&quot;cosine&quot;).fit_predict(E)
+    print(&quot;sentences per group with average linkage:&quot;, sorted(np.bincount(avg), reverse=True))
+    check(4, int(np.bincount(avg).max()), 2193, &quot;The comment says which linkage: \&quot;average\&quot;.&quot;,
+          &quot;One giant group and nine crumbs: average linkage keeps adding sentences to the big group (chaining). &quot;
+          &quot;Ward avoids it by penalising big spread. Same algorithm family, very different answer.&quot;)
+except Exception as e:
+    stuck(4, e)
+
+
+<span class="step"># ── Step 5: name each topic by its words ──────────────────────────────</span>
+# For each topic, the words that are frequent IN it but rare in the others
+# (TF-IDF with one &#x27;document&#x27; per topic), and one example sentence.
+try:
+    vec = CountVectorizer(stop_words=&quot;english&quot;, token_pattern=r&quot;(?u)\b[a-zA-Z][a-zA-Z]+\b&quot;, min_df=3)
+    X = vec.fit_transform(news[&quot;sentence&quot;])
+    words = vec.get_feature_names_out()
+    T = np.vstack([np.asarray(X[topic == t].sum(axis=0)).ravel() for t in range(10)])
+    tfidf = T / T.sum(axis=1, keepdims=True) * np.log(1 + T.sum() / (T.sum(axis=0) + 1))
+    top6 = {}
+    for t in sizes.index:                                    # biggest topic first
+        top6[t] = words[np.argsort(tfidf[t])[<mark title="the blank">-6:</mark>][::-1]]
+        print(f&quot;  topic {t} ({sizes[t]:4}): {&#x27;, &#x27;.join(top6[t])}&quot;)
+        print(f&quot;        e.g. {news[&#x27;sentence&#x27;][np.where(topic == t)[0][0]][:100]}&quot;)
+    # a short name: the first 3 words that are not in the top words of 3 or more topics (eur, profit...)
+    common = pd.Series([w for t in top6 for w in top6[t]]).value_counts()
+    names = {t: &quot;, &quot;.join([w for w in top6[t] if common[w] &lt; 3][:3]) for t in top6}
+    print(&quot;short names:&quot;, names)
+    check(5, &quot;loss&quot; in names[6], True, &quot;The 6 LARGEST scores are at the end of argsort: [-6:]&quot;,
+          &quot;Real topics: company news, profits up, shares, contracts, market sales, losses, &#x27;details not disclosed&#x27;, &quot;
+          &quot;schedules... This is topic modelling: groups of meaning, named by their words.&quot;)
+except Exception as e:
+    stuck(5, e)
+
+
+<span class="step"># ── Step 6: PICTURE, the topic map ────────────────────────────────────</span>
+# PCA squeezes the 768 numbers into 2, only to draw; colour = topic. Open step-6.png.
+try:
+    P2 = PCA(n_components=<mark title="the blank">2</mark>).fit_transform(E)
+    plt.figure(figsize=(7.5, 5.5))
+    for t in sizes.index:
+        m = topic == t
+        plt.scatter(P2[m, 0], P2[m, 1], s=6, label=f&quot;{t}: {names[t]}&quot;)
+    plt.legend(fontsize=7, markerscale=2); plt.xlabel(&quot;PC1&quot;); plt.ylabel(&quot;PC2&quot;)
+    plt.title(&quot;Ten topics, drawn with the first two components&quot;)
+    plt.tight_layout(); plt.savefig(HERE / &quot;step-6.png&quot;); plt.close()
+    check(6, P2.shape, (2264, 2), &quot;Keep how many components for a flat picture?&quot;,
+          &quot;Some topics sit apart, others overlap: the picture keeps only 2 of 768 directions, the topics use all of them.&quot;)
+except Exception as e:
+    stuck(6, e)
+
+
+<span class="step"># ── Step 7: PICTURE, the tree of topics ───────────────────────────────</span>
+# One point per topic (the average of its sentences), and a dendrogram of
+# those 10 points: which topics are neighbours? Open step-7.png.
+try:
+    from scipy.cluster.hierarchy import linkage, dendrogram
+    centres = np.vstack([E[topic == t].mean(axis=0) for t in range(10)])
+    Z = linkage(centres, method=<mark title="the blank">&quot;ward&quot;</mark>)
+    plt.figure(figsize=(8, 4.5))
+    dendrogram(Z, labels=[f&quot;{t}: {names[t]}&quot; for t in range(10)], orientation=&quot;right&quot;)
+    plt.tight_layout(); plt.savefig(HERE / &quot;step-7.png&quot;); plt.close()
+    check(7, len(Z), 9, &quot;Same linkage as in step 3: \&quot;ward\&quot;.&quot;,
+          &quot;10 topics, 9 merges. The topics about results in numbers join each other first, far from company news.&quot;)
+except Exception as e:
+    stuck(7, e)
+
+
+<span class="step"># ── Step 8: PICTURE, only now: which topics are bad news? ─────────────</span>
+# The hidden labels, finally: the share of each label inside each topic. Open step-8.png.
+try:
+    mix = pd.crosstab(topic, news[&quot;label&quot;], normalize=<mark title="the blank">&quot;index&quot;</mark>)
+    mix.index = [f&quot;{t}: {names[t]}&quot; for t in mix.index]
+    mix = mix.sort_values(&quot;negative&quot;)
+    print((100 * mix).round(0))
+    mix[[&quot;negative&quot;, &quot;neutral&quot;, &quot;positive&quot;]].plot.barh(stacked=True, figsize=(8, 4.5),
+                                                       color=[&quot;tab:red&quot;, &quot;lightgrey&quot;, &quot;tab:green&quot;])
+    plt.legend(loc=&quot;upper left&quot;, bbox_to_anchor=(1, 1)); plt.xlabel(&quot;share of the topic&quot;)
+    plt.tight_layout(); plt.savefig(HERE / &quot;step-8.png&quot;); plt.close()
+    check(8, round(float(mix[&quot;negative&quot;].max()), 2), 0.76, &quot;Shares per ROW (per topic): normalize=\&quot;index\&quot;&quot;,
+          &quot;Without ever seeing a label, the topics split good from bad news: the &#x27;profit up&#x27; topic is mostly positive, &quot;
+          &quot;the &#x27;loss&#x27; topic mostly negative, and many topics are simply neutral facts.&quot;)
+except Exception as e:
+    stuck(8, e)
+
+
+# ═══ ★ Faster? Three more steps ═══════════════════════════════════
+
+<span class="step"># ── ★ Step 9: k-means, 10 groups: the same topics? ─────────────────────</span>
+# The adjusted Rand index compares two groupings: 1 = identical, 0 = no better than chance.
+try:
+    km = KMeans(n_clusters=10, n_init=10, random_state=0).fit_predict(E)
+    ari = adjusted_rand_score(topic, <mark title="the blank">km</mark>)
+    print(&quot;agreement between Ward and k-means:&quot;, round(ari, 3))
+    check(9, round(ari, 3), 0.296, &quot;Compare the two groupings: topic and km.&quot;,
+          &quot;Partly the same topics, not exactly: two reasonable methods, two groupings. There is no single &#x27;true&#x27; answer without labels.&quot;)
+except Exception as e:
+    stuck(9, e)
+
+
+<span class="step"># ── ★ Step 10: the same with word counts ──────────────────────────────</span>
+# k-means with 3 groups on the bag of words: name the smallest group.
+try:
+    counts = CountVectorizer(stop_words=&quot;english&quot;).fit(news[&quot;sentence&quot;])
+    Xc = counts.transform(news[&quot;sentence&quot;])
+    g = KMeans(n_clusters=3, n_init=10, random_state=0).fit_predict(Xc)
+    small = np.bincount(g).argmin()
+    mean_count = np.asarray(Xc[g == small].mean(axis=0)).ravel()
+    top = counts.get_feature_names_out()[np.argsort(mean_count)[<mark title="the blank">-6:</mark>][::-1]]
+    print(&quot;group sizes:&quot;, np.bincount(g).tolist(), &quot;  smallest group:&quot;, &quot;, &quot;.join(top))
+    check(10, &quot;mln&quot; in top, True, &quot;The 6 largest averages: argsort(...)[-6:]&quot;,
+          &quot;The smallest group is &#x27;mln&#x27;, &#x27;euro&#x27;: results written with another spelling than &#x27;EUR mn&#x27;. &quot;
+          &quot;Word counts group by how things are WRITTEN; embeddings by what they MEAN.&quot;)
+except Exception as e:
+    stuck(10, e)
+
+
+<span class="step"># ── ★ Step 11: PCA by hand ────────────────────────────────────────────</span>
+# The first component is the eigenvector of the covariance matrix with the largest eigenvalue.
+try:
+    C = np.cov(E, rowvar=False)                 # 768 × 768
+    values, vectors = np.linalg.eigh(C)         # eigenvalues in increasing order
+    pc1 = vectors[:, <mark title="the blank">-1</mark>]
+    agree = abs(float(pc1 @ pca.components_[0]))
+    print(&quot;|my PC1 · scikit-learn PC1| =&quot;, round(agree, 4))
+    check(11, round(agree, 3), 1.0, &quot;eigh sorts from small to large: the largest is the LAST one, [-1].&quot;,
+          &quot;The same direction (the sign can flip: −PC1 is as good as PC1). PCA is one eigenvector problem.&quot;)
+except Exception as e:
+    stuck(11, e)
+</pre>
+</div></body></html>
