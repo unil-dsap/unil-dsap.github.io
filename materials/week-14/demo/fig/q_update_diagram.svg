@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 295" width="560" height="295">
+  <defs>
+    <style>
+      .hd   { font-family: Arial, Helvetica, sans-serif; font-weight: 700; font-size: 13px; fill: #1e2b3e; }
+      .sub  { font-family: Arial, Helvetica, sans-serif; font-size: 11.5px; fill: #4b5563; text-anchor: middle; }
+      .lbl  { font-family: Arial, Helvetica, sans-serif; font-weight: 700; font-size: 12px; fill: #1e2b3e; text-anchor: middle; }
+      .teal { font-family: Arial, Helvetica, sans-serif; font-weight: 700; font-size: 12px; fill: #0f8f78; text-anchor: middle; }
+      .blue { font-family: Arial, Helvetica, sans-serif; font-weight: 700; font-size: 12px; fill: #2766c4; text-anchor: middle; }
+      .org  { font-family: Arial, Helvetica, sans-serif; font-weight: 700; font-size: 12px; fill: #b86a00; text-anchor: middle; }
+      .chip { font-family: Arial, Helvetica, sans-serif; font-weight: 700; font-size: 11px; fill: #9a6400; text-anchor: middle; }
+    </style>
+    <marker id="a-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e2b3e"/>
+    </marker>
+    <marker id="a-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2766c4"/>
+    </marker>
+    <clipPath id="ts"><rect x="40" y="38" width="92" height="92" rx="6"/></clipPath>
+    <clipPath id="ts2"><rect x="306" y="38" width="92" height="92" rx="6"/></clipPath>
+  </defs>
+
+  <!-- ==================== TOP: ONE SAMPLED TRANSITION ==================== -->
+  <text x="18" y="20" class="hd">1. One real try: (s, a) → r, s'</text>
+
+  <!-- Tile s (left, 92x92 at x=40, y=38) with right triangle highlighted as action a -->
+  <g clip-path="url(#ts)">
+    <polygon points="40,38 132,38 86,84"  fill="#eef2f6" stroke="#ffffff" stroke-width="2"/>
+    <polygon points="40,38 40,130 86,84"  fill="#eef2f6" stroke="#ffffff" stroke-width="2"/>
+    <polygon points="40,130 132,130 86,84" fill="#eef2f6" stroke="#ffffff" stroke-width="2"/>
+    <polygon points="132,38 132,130 86,84" fill="#fff3d1" stroke="#e09a10" stroke-width="2.2" stroke-linejoin="round"/>
+  </g>
+  <rect x="40" y="38" width="92" height="92" rx="6" fill="none" stroke="#1e2b3e" stroke-width="1.8"/>
+  <text x="112" y="88" class="org">a</text>
+  <text x="86" y="148" class="lbl">tile s</text>
+  <text x="86" y="162" class="sub">update Q(s, a)</text>
+
+  <!-- Transition arrow s -> s' -->
+  <line x1="142" y1="84" x2="296" y2="84" stroke="#1e2b3e" stroke-width="2.8" stroke-linecap="round" marker-end="url(#a-navy)"/>
+  <rect x="174" y="54" width="92" height="22" rx="11" fill="#e8f1fb" stroke="#2766c4" stroke-width="1.3"/>
+  <text x="220" y="69" class="blue">reward r</text>
+  <text x="220" y="102" class="sub">one sample (no P!)</text>
+
+  <!-- Tile s' (right, 92x92 at x=306, y=38) with best move a' highlighted in teal -->
+  <g clip-path="url(#ts2)">
+    <polygon points="306,38 398,38 352,84"  fill="#e6f5f2" stroke="#0f8f78" stroke-width="2.2" stroke-linejoin="round"/>
+    <polygon points="306,38 306,130 352,84" fill="#eef2f6" stroke="#ffffff" stroke-width="2"/>
+    <polygon points="306,130 398,130 352,84" fill="#eef2f6" stroke="#ffffff" stroke-width="2"/>
+    <polygon points="398,38 398,130 352,84" fill="#eef2f6" stroke="#ffffff" stroke-width="2"/>
+  </g>
+  <rect x="306" y="38" width="92" height="92" rx="6" fill="none" stroke="#1e2b3e" stroke-width="1.8"/>
+  <text x="352" y="59" class="teal">max a'</text>
+  <text x="352" y="148" class="lbl">new tile s'</text>
+  <text x="352" y="162" class="sub">peek at best move</text>
+
+  <!-- Target box on far right -->
+  <rect x="414" y="52" width="132" height="64" rx="8" fill="#fffaf0" stroke="#e09a10" stroke-width="1.8"/>
+  <circle cx="431" cy="69" r="9.5" fill="#fff3d1" stroke="#e09a10" stroke-width="1.6"/>
+  <text x="431" y="73" class="chip">1</text>
+  <text x="488" y="73" class="org">target</text>
+  <text x="480" y="99" class="lbl" style="font-size: 12.5px;">r + γ max Q(s', a')</text>
+
+  <!-- Divider -->
+  <line x1="18" y1="178" x2="542" y2="178" stroke="#d9dee5" stroke-width="1.2"/>
+
+  <!-- ==================== BOTTOM: NUMBER-LINE NUDGE ==================== -->
+  <text x="18" y="200" class="hd">2. Nudge Q(s, a) a small step toward the target</text>
+
+  <!-- Number line -->
+  <line x1="48" y1="248" x2="512" y2="248" stroke="#8a8f98" stroke-width="2"/>
+
+  <!-- TD error brace above between Q_old (110) and target (450) -->
+  <path d="M 110,236 L 110,224 L 450,224 L 450,236" fill="none" stroke="#b86a00" stroke-width="1.6" stroke-dasharray="4,3"/>
+  <rect x="215" y="213" width="130" height="20" rx="10" fill="#fff6dd" stroke="#e09a10" stroke-width="1.2"/>
+  <text x="280" y="227" class="org" style="font-size: 11.5px;">TD error (surprise)</text>
+
+  <!-- Step arrow from Q_old (110) to Q_new (195) -->
+  <line x1="116" y1="248" x2="184" y2="248" stroke="#2766c4" stroke-width="4" stroke-linecap="round" marker-end="url(#a-blue)"/>
+  <circle cx="152" cy="272" r="9.5" fill="#fff3d1" stroke="#e09a10" stroke-width="1.6"/>
+  <text x="152" y="276" class="chip">2</text>
+  <text x="188" y="276" class="blue" style="text-anchor: start;">step η × error</text>
+
+  <!-- Dots -->
+  <circle cx="110" cy="248" r="6.5" fill="#4b5563" stroke="#ffffff" stroke-width="2"/>
+  <text x="110" y="272" class="lbl" style="fill: #4b5563;">Q<tspan dy="3" font-size="9">old</tspan></text>
+
+  <circle cx="195" cy="248" r="6.5" fill="#2766c4" stroke="#ffffff" stroke-width="2"/>
+  <text x="195" y="238" class="blue">Q<tspan dy="3" font-size="9">new</tspan></text>
+
+  <circle cx="450" cy="248" r="6.5" fill="#0f8f78" stroke="#ffffff" stroke-width="2"/>
+  <text x="450" y="272" class="teal">target</text>
+</svg>

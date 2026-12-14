@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 450" width="560" height="450">
+  <defs>
+    <style>
+      .hd { font-family: Arial, Helvetica, sans-serif; font-weight: 700; font-size: 14px; fill: #1e2b3e; }
+      .ax { font-family: Arial, Helvetica, sans-serif; font-size: 12px; fill: #4b5563; }
+      .val { font-family: Arial, Helvetica, sans-serif; font-weight: 700; font-size: 12.5px; fill: #1e2b3e; text-anchor: middle; }
+      .maxl { font-family: Arial, Helvetica, sans-serif; font-weight: 700; font-size: 13px; fill: #0f8f78; }
+      .argl { font-family: Arial, Helvetica, sans-serif; font-weight: 700; font-size: 13px; fill: #b86a00; }
+      .sub { font-family: Arial, Helvetica, sans-serif; font-size: 11.5px; fill: #4b5563; }
+      .mono { font-family: Menlo, Consolas, monospace; font-size: 12px; fill: #1e2b3e; }
+    </style>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f8f78"/>
+    </marker>
+    <marker id="arr-org" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b86a00"/>
+    </marker>
+  </defs>
+
+  <!-- ==================== TOP PANEL: 3 BANNERS ==================== -->
+  <text x="20" y="24" class="hd">1. Discrete choices: three banners</text>
+
+  <!-- Axes -->
+  <line x1="78" y1="45" x2="78" y2="175" stroke="#8a8f98" stroke-width="1.6"/>
+  <line x1="78" y1="175" x2="350" y2="175" stroke="#8a8f98" stroke-width="1.6"/>
+
+  <!-- Y tick labels -->
+  <text x="70" y="179" class="ax" text-anchor="end">0</text>
+  <text x="70" y="75" class="maxl" text-anchor="end">0.07</text>
+  <line x1="73" y1="71" x2="78" y2="71" stroke="#0f8f78" stroke-width="2"/>
+
+  <!-- Bars: A=0.04 (h=59), B=0.05 (h=74), C=0.07 (h=104) -->
+  <rect x="108" y="116" width="52" height="59" rx="3" fill="#b86a00" fill-opacity="0.35" stroke="#b86a00" stroke-width="1.6"/>
+  <rect x="188" y="101" width="52" height="74" rx="3" fill="#0f8f78" fill-opacity="0.35" stroke="#0f8f78" stroke-width="1.6"/>
+  <rect x="268" y="71" width="52" height="104" rx="3" fill="#2766c4" fill-opacity="0.88" stroke="#1e2b3e" stroke-width="2"/>
+
+  <!-- Value labels above bars -->
+  <text x="134" y="110" class="ax" text-anchor="middle">0.04</text>
+  <text x="214" y="95" class="ax" text-anchor="middle">0.05</text>
+  <text x="294" y="64" class="val">0.07</text>
+
+  <!-- X labels -->
+  <text x="134" y="194" class="ax" text-anchor="middle">A (0)</text>
+  <text x="214" y="194" class="ax" text-anchor="middle">B (1)</text>
+  <rect x="268" y="180" width="52" height="20" rx="4" fill="#fff3d6" stroke="#e09a10" stroke-width="1.6"/>
+  <text x="294" y="194" class="argl" text-anchor="middle">C (2)</text>
+
+  <!-- Dashed line for max -->
+  <line x1="80" y1="71" x2="266" y2="71" stroke="#0f8f78" stroke-width="1.8" stroke-dasharray="5,4"/>
+
+  <!-- Callouts right side -->
+  <line x1="324" y1="71" x2="365" y2="71" stroke="#0f8f78" stroke-width="1.8" marker-start="url(#arr-teal)"/>
+  <text x="372" y="69" class="maxl">max Q(a) = 0.07</text>
+  <text x="372" y="85" class="sub">the largest value</text>
+
+  <line x1="324" y1="190" x2="365" y2="190" stroke="#b86a00" stroke-width="1.8" marker-start="url(#arr-org)"/>
+  <text x="372" y="188" class="argl">argmax Q(a) = C</text>
+  <text x="372" y="204" class="sub">which choice wins (index 2)</text>
+
+  <!-- Divider -->
+  <line x1="20" y1="226" x2="540" y2="226" stroke="#d9dee5" stroke-width="1.2"/>
+
+  <!-- ==================== BOTTOM PANEL: SMOOTH CURVE f(x) ==================== -->
+  <text x="20" y="252" class="hd">2. A function f(x): height vs location</text>
+
+  <!-- Axes -->
+  <line x1="78" y1="272" x2="78" y2="404" stroke="#8a8f98" stroke-width="1.6"/>
+  <line x1="78" y1="404" x2="350" y2="404" stroke="#8a8f98" stroke-width="1.6"/>
+  <text x="356" y="408" class="ax" font-style="italic">x</text>
+  <text x="66" y="276" class="ax" font-style="italic" text-anchor="end">f(x)</text>
+
+  <!-- Smooth peak curve peaking at (232, 294) -->
+  <path d="M 92,394 C 138,386 178,294 232,294 C 282,294 306,356 340,384" fill="none" stroke="#2766c4" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Peak dot -->
+  <circle cx="232" cy="294" r="5.5" fill="#2766c4" stroke="#ffffff" stroke-width="2"/>
+
+  <!-- Horizontal dashed line to y-axis (max) -->
+  <line x1="78" y1="294" x2="226" y2="294" stroke="#0f8f78" stroke-width="1.8" stroke-dasharray="5,4"/>
+  <text x="70" y="298" class="maxl" text-anchor="end">5</text>
+
+  <!-- Vertical dashed line to x-axis (argmax) -->
+  <line x1="232" y1="300" x2="232" y2="404" stroke="#b86a00" stroke-width="1.8" stroke-dasharray="5,4"/>
+  <rect x="217" y="410" width="30" height="20" rx="4" fill="#fff3d6" stroke="#e09a10" stroke-width="1.6"/>
+  <text x="232" y="424" class="argl" text-anchor="middle">3</text>
+
+  <!-- Callouts right side -->
+  <line x1="242" y1="294" x2="365" y2="294" stroke="#0f8f78" stroke-width="1.8" marker-start="url(#arr-teal)"/>
+  <text x="372" y="292" class="maxl">max f(x) = 5</text>
+  <text x="372" y="308" class="sub">how high (vertical axis)</text>
+
+  <line x1="252" y1="420" x2="365" y2="420" stroke="#b86a00" stroke-width="1.8" marker-start="url(#arr-org)"/>
+  <text x="372" y="418" class="argl">argmax f(x) = 3</text>
+  <text x="372" y="434" class="sub">where the peak is (horizontal axis)</text>
+</svg>

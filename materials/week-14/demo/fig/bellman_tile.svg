@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 232" width="500" height="232">
+  <defs>
+    <style>
+      .cap  { font-family: Arial, Helvetica, sans-serif; font-size: 12px; fill: #4b5563; }
+      .crd  { font-family: Menlo, Consolas, monospace; font-size: 10.5px; fill: #6b7280; }
+      .val  { font-family: Arial, Helvetica, sans-serif; font-weight: 700; font-size: 15px; fill: #1e2b3e; text-anchor: middle; }
+      .wlbl { font-family: Arial, Helvetica, sans-serif; font-weight: 700; font-size: 16px; fill: #ffffff; text-anchor: middle; }
+      .wsub { font-family: Arial, Helvetica, sans-serif; font-size: 11.5px; text-anchor: middle; }
+      .p8   { font-family: Arial, Helvetica, sans-serif; font-weight: 700; font-size: 12px; fill: #1e2b3e; text-anchor: middle; }
+      .p1   { font-family: Arial, Helvetica, sans-serif; font-weight: 700; font-size: 12px; fill: #b86a00; text-anchor: middle; }
+      .wall { font-family: Arial, Helvetica, sans-serif; font-size: 11.5px; fill: #4b5563; font-weight: 700; }
+    </style>
+    <marker id="a-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e2b3e"/>
+    </marker>
+    <marker id="a-slip" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b86a00"/>
+    </marker>
+  </defs>
+
+  <!-- Title -->
+  <text x="58" y="17" class="cap">Bottom-right corner of the floor — action: move ↓</text>
+
+  <!-- Continuation dots -->
+  <text x="34" y="79"  class="cap" style="font-size: 16px;">…</text>
+  <text x="34" y="177" class="cap" style="font-size: 16px;">…</text>
+
+  <!-- ==================== 2x2 TILES (138 x 90 each, gap 8) ==================== -->
+  <!-- Tile (3, 4): value 5.02 -->
+  <rect x="58" y="30" width="138" height="90" rx="7" fill="#fff7e8" stroke="#f0cfa0" stroke-width="1.5"/>
+  <text x="68" y="47" class="crd">(3, 4)</text>
+  <text x="108" y="84" class="val">5.02</text>
+
+  <!-- Tile (3, 5): active robot tile, value 9.07 -->
+  <rect x="204" y="30" width="138" height="90" rx="7" fill="#fff3d1" stroke="#e09a10" stroke-width="2.6"/>
+  <text x="214" y="47" class="crd">(3, 5)</text>
+  <text x="308" y="49" class="val" style="font-size: 14px; fill: #9a6400;">9.07</text>
+
+  <!-- Tile (4, 4): red hole -->
+  <rect x="58" y="128" width="138" height="90" rx="7" fill="#c23a2e"/>
+  <text x="68" y="145" class="crd" style="fill: #f7d5d2;">(4, 4)</text>
+  <text x="127" y="176" class="wlbl">hole</text>
+  <text x="127" y="196" class="wsub" style="fill: #f7d5d2;">−10</text>
+
+  <!-- Tile (4, 5): teal goal G -->
+  <rect x="204" y="128" width="138" height="90" rx="7" fill="#0f8f78"/>
+  <text x="214" y="145" class="crd" style="fill: #c8ede5;">(4, 5)</text>
+  <text x="273" y="185" class="wlbl" style="font-size: 19px;">G</text>
+  <text x="273" y="204" class="wsub" style="fill: #c8ede5;">+10 (ends)</text>
+
+  <!-- Right wall -->
+  <rect x="350" y="30" width="10" height="188" rx="2" fill="#4b5563" fill-opacity="0.22" stroke="#4b5563" stroke-width="1.4"/>
+  <text x="370" y="168" class="wall">wall</text>
+  <text x="370" y="184" class="cap">(edge)</text>
+
+  <!-- ==================== ARROWS FROM ROBOT DOT AT (273, 80) ==================== -->
+  <!-- 1. Intended move DOWN (0.8): high-contrast white halo + navy arrow stopping cleanly above G -->
+  <line x1="273" y1="88" x2="273" y2="154" stroke="#ffffff" stroke-width="6.5" stroke-linecap="round"/>
+  <line x1="273" y1="88" x2="273" y2="152" stroke="#1e2b3e" stroke-width="3.4" stroke-linecap="round" marker-end="url(#a-navy)"/>
+  <rect x="284" y="95" width="38" height="20" rx="10" fill="#ffffff" stroke="#1e2b3e" stroke-width="1.5"/>
+  <text x="303" y="109" class="p8">0.8</text>
+
+  <!-- 2. Slip LEFT (0.1): dashed amber arrow into (3, 4) -->
+  <line x1="264" y1="80" x2="152" y2="80" stroke="#b86a00" stroke-width="2.3" stroke-dasharray="5,4" stroke-linecap="round" marker-end="url(#a-slip)"/>
+  <rect x="213" y="57" width="36" height="19" rx="9.5" fill="#ffffff" stroke="#b86a00" stroke-width="1.4"/>
+  <text x="231" y="70.5" class="p1">0.1</text>
+
+  <!-- 3. Slip RIGHT (0.1): dashed amber arrow hitting the wall and bouncing back -->
+  <path d="M 282,76 C 320,66 346,70 347,80 C 346,90 320,94 287,85" fill="none" stroke="#b86a00" stroke-width="2.3" stroke-dasharray="5,3" stroke-linecap="round" marker-end="url(#a-slip)"/>
+  <rect x="370" y="61" width="114" height="38" rx="6" fill="#fff6dd" stroke="#e09a10" stroke-width="1.4"/>
+  <text x="427" y="77" class="p1">0.1 · bounce</text>
+  <text x="427" y="92" class="cap" text-anchor="middle">stays on (3, 5)</text>
+
+  <!-- Robot dot at (273, 80) -->
+  <circle cx="273" cy="80" r="7" fill="#1e2b3e" stroke="#ffffff" stroke-width="2"/>
+</svg>

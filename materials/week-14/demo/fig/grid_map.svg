@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 510" width="580" height="510">
+  <defs>
+    <style>
+      .pill { font-family: Arial, Helvetica, sans-serif; font-weight: 700; font-size: 12.5px; text-anchor: middle; }
+      .idx  { font-family: Menlo, Consolas, monospace; font-size: 12px; fill: #8a8f98; text-anchor: middle; }
+      .tile-main { font-family: Arial, Helvetica, sans-serif; font-weight: 700; font-size: 20px; text-anchor: middle; }
+      .tile-sub  { font-family: Arial, Helvetica, sans-serif; font-size: 11.5px; text-anchor: middle; }
+      .act  { font-family: Arial, Helvetica, sans-serif; font-weight: 700; font-size: 12px; fill: #9a6400; text-anchor: middle; }
+      .p8   { font-family: Arial, Helvetica, sans-serif; font-weight: 700; font-size: 13px; fill: #2766c4; text-anchor: middle; }
+      .p1   { font-family: Arial, Helvetica, sans-serif; font-weight: 700; font-size: 12.5px; fill: #b86a00; text-anchor: middle; }
+    </style>
+    <marker id="arr-up" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2766c4"/>
+    </marker>
+    <marker id="arr-slip" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b86a00"/>
+    </marker>
+  </defs>
+
+  <!-- ==================== TOP REWARD LEGEND PILLS ==================== -->
+  <g transform="translate(0, 8)">
+    <rect x="46"  y="2" width="132" height="28" rx="14" fill="#eef2f6" stroke="#c8d1dc" stroke-width="1.2"/>
+    <text x="112" y="21" class="pill" fill="#1e2b3e">each move: −1</text>
+
+    <rect x="194" y="2" width="132" height="28" rx="14" fill="#e6f5f2" stroke="#0f8f78" stroke-width="1.3"/>
+    <text x="260" y="21" class="pill" fill="#0f8f78">goal G: +10</text>
+
+    <rect x="342" y="2" width="194" height="28" rx="14" fill="#fde8e6" stroke="#c23a2e" stroke-width="1.3"/>
+    <text x="439" y="21" class="pill" fill="#c23a2e">hole: −10 (trip ends)</text>
+  </g>
+
+  <!-- ==================== COLUMN INDICES (0..5) ==================== -->
+  <!-- Grid origin: x0=44, y0=66; cell=82x82, gap=6 => pitch=88 -->
+  <text x="85"  y="56" class="idx">0</text>
+  <text x="173" y="56" class="idx">1</text>
+  <text x="261" y="56" class="idx">2</text>
+  <text x="349" y="56" class="idx">3</text>
+  <text x="437" y="56" class="idx">4</text>
+  <text x="525" y="56" class="idx">5</text>
+
+  <!-- ==================== ROW INDICES (0..4) ==================== -->
+  <text x="24" y="111" class="idx">0</text>
+  <text x="24" y="199" class="idx">1</text>
+  <text x="24" y="287" class="idx">2</text>
+  <text x="24" y="375" class="idx">3</text>
+  <text x="24" y="463" class="idx">4</text>
+
+  <!-- ==================== 5 x 6 GRID TILES ==================== -->
+  <!-- Row 0 -->
+  <rect x="44"  y="66" width="82" height="82" rx="6" fill="#eef2f6"/>
+  <rect x="132" y="66" width="82" height="82" rx="6" fill="#eef2f6"/>
+  <rect x="220" y="66" width="82" height="82" rx="6" fill="#eef2f6"/>
+  <rect x="308" y="66" width="82" height="82" rx="6" fill="#e8f1fb" stroke="#b9d2f2" stroke-width="1.4"/>
+  <rect x="396" y="66" width="82" height="82" rx="6" fill="#eef2f6"/>
+  <rect x="484" y="66" width="82" height="82" rx="6" fill="#eef2f6"/>
+
+  <!-- Row 1 -->
+  <rect x="44"  y="154" width="82" height="82" rx="6" fill="#eef2f6"/>
+  <rect x="132" y="154" width="82" height="82" rx="6" fill="#eef2f6"/>
+  <rect x="220" y="154" width="82" height="82" rx="6" fill="#fff7e8" stroke="#f0cfa0" stroke-width="1.4"/>
+  <!-- Highlighted robot tile (1, 3) -->
+  <rect x="308" y="154" width="82" height="82" rx="6" fill="#fff3d1" stroke="#e09a10" stroke-width="2.4"/>
+  <rect x="396" y="154" width="82" height="82" rx="6" fill="#fff7e8" stroke="#f0cfa0" stroke-width="1.4"/>
+  <rect x="484" y="154" width="82" height="82" rx="6" fill="#eef2f6"/>
+
+  <!-- Row 2 -->
+  <rect x="44"  y="242" width="82" height="82" rx="6" fill="#eef2f6"/>
+  <rect x="132" y="242" width="82" height="82" rx="6" fill="#eef2f6"/>
+  <rect x="220" y="242" width="82" height="82" rx="6" fill="#eef2f6"/>
+  <rect x="308" y="242" width="82" height="82" rx="6" fill="#eef2f6"/>
+  <rect x="396" y="242" width="82" height="82" rx="6" fill="#eef2f6"/>
+  <rect x="484" y="242" width="82" height="82" rx="6" fill="#eef2f6"/>
+
+  <!-- Row 3 -->
+  <rect x="44"  y="330" width="82" height="82" rx="6" fill="#eef2f6"/>
+  <rect x="132" y="330" width="82" height="82" rx="6" fill="#eef2f6"/>
+  <rect x="220" y="330" width="82" height="82" rx="6" fill="#eef2f6"/>
+  <rect x="308" y="330" width="82" height="82" rx="6" fill="#eef2f6"/>
+  <rect x="396" y="330" width="82" height="82" rx="6" fill="#eef2f6"/>
+  <rect x="484" y="330" width="82" height="82" rx="6" fill="#eef2f6"/>
+
+  <!-- Row 4: Start, 4 Holes, Goal -->
+  <rect x="44"  y="418" width="82" height="82" rx="6" fill="#e8f1fb" stroke="#2766c4" stroke-width="2"/>
+  <text x="85"  y="461" class="tile-main" fill="#1e2b3e">S</text>
+  <text x="85"  y="480" class="tile-sub"  fill="#2766c4">start</text>
+
+  <rect x="132" y="418" width="82" height="82" rx="6" fill="#c23a2e"/>
+  <text x="173" y="460" class="tile-main" fill="#ffffff" style="font-size: 16px;">hole</text>
+  <text x="173" y="479" class="tile-sub"  fill="#f7d5d2">−10</text>
+
+  <rect x="220" y="418" width="82" height="82" rx="6" fill="#c23a2e"/>
+  <text x="261" y="460" class="tile-main" fill="#ffffff" style="font-size: 16px;">hole</text>
+  <text x="261" y="479" class="tile-sub"  fill="#f7d5d2">−10</text>
+
+  <rect x="308" y="418" width="82" height="82" rx="6" fill="#c23a2e"/>
+  <text x="349" y="460" class="tile-main" fill="#ffffff" style="font-size: 16px;">hole</text>
+  <text x="349" y="479" class="tile-sub"  fill="#f7d5d2">−10</text>
+
+  <rect x="396" y="418" width="82" height="82" rx="6" fill="#c23a2e"/>
+  <text x="437" y="460" class="tile-main" fill="#ffffff" style="font-size: 16px;">hole</text>
+  <text x="437" y="479" class="tile-sub"  fill="#f7d5d2">−10</text>
+
+  <rect x="484" y="418" width="82" height="82" rx="6" fill="#0f8f78"/>
+  <text x="525" y="461" class="tile-main" fill="#ffffff">G</text>
+  <text x="525" y="480" class="tile-sub"  fill="#c8ede5">+10</text>
+
+  <!-- ==================== SLIP ILLUSTRATION ON TILE (1, 3) ==================== -->
+  <!-- Center of (1, 3) is (349, 195) -->
+  <!-- Intended move up (0.8) -->
+  <line x1="349" y1="186" x2="349" y2="124" stroke="#2766c4" stroke-width="3.6" stroke-linecap="round" marker-end="url(#arr-up)"/>
+  <rect x="329" y="80" width="40" height="24" rx="12" fill="#ffffff" stroke="#2766c4" stroke-width="1.6"/>
+  <text x="349" y="96.5" class="p8">0.8</text>
+
+  <!-- Slip left (0.1) -->
+  <line x1="340" y1="195" x2="282" y2="195" stroke="#b86a00" stroke-width="2.2" stroke-dasharray="5,4" stroke-linecap="round" marker-end="url(#arr-slip)"/>
+  <rect x="234" y="183" width="38" height="24" rx="12" fill="#ffffff" stroke="#b86a00" stroke-width="1.4"/>
+  <text x="253" y="199.5" class="p1">0.1</text>
+
+  <!-- Slip right (0.1) -->
+  <line x1="358" y1="195" x2="416" y2="195" stroke="#b86a00" stroke-width="2.2" stroke-dasharray="5,4" stroke-linecap="round" marker-end="url(#arr-slip)"/>
+  <rect x="426" y="183" width="38" height="24" rx="12" fill="#ffffff" stroke="#b86a00" stroke-width="1.4"/>
+  <text x="445" y="199.5" class="p1">0.1</text>
+
+  <!-- Robot dot at center of (1, 3) -->
+  <circle cx="349" cy="195" r="7" fill="#1e2b3e" stroke="#ffffff" stroke-width="2"/>
+  <text x="349" y="226" class="act">move ↑</text>
+</svg>

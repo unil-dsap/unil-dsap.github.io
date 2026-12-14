@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 390" width="560" height="390">
+  <defs>
+    <style>
+      .hd { font-family: Arial, Helvetica, sans-serif; font-weight: 700; font-size: 13.5px; fill: #1e2b3e; }
+      .ax { font-family: Arial, Helvetica, sans-serif; font-size: 12px; fill: #4b5563; }
+      .lbl { font-family: Arial, Helvetica, sans-serif; font-weight: 700; font-size: 13px; fill: #1e2b3e; text-anchor: middle; }
+      .sub { font-family: Arial, Helvetica, sans-serif; font-size: 11.5px; fill: #4b5563; text-anchor: middle; }
+      .hi { font-family: Arial, Helvetica, sans-serif; font-weight: 700; font-size: 12.5px; fill: #b86a00; text-anchor: middle; }
+      .note { font-family: Arial, Helvetica, sans-serif; font-size: 11.5px; fill: #1e2b3e; text-anchor: middle; }
+    </style>
+  </defs>
+
+  <!-- Title -->
+  <text x="20" y="22" class="hd">Each banner's estimate Q(a) and uncertainty bar</text>
+
+  <!-- Axes -->
+  <line x1="68" y1="45" x2="68" y2="295" stroke="#8a8f98" stroke-width="1.6"/>
+  <line x1="68" y1="295" x2="530" y2="295" stroke="#8a8f98" stroke-width="1.6"/>
+
+  <!-- Gridlines & Y ticks: y=295 is 0.00, y=55 is 0.16 (15px per 0.01) -->
+  <g stroke="#eef1f4" stroke-width="1">
+    <line x1="69" y1="235" x2="530" y2="235"/>
+    <line x1="69" y1="175" x2="530" y2="175"/>
+    <line x1="69" y1="115" x2="530" y2="115"/>
+    <line x1="69" y1="55"  x2="530" y2="55"/>
+  </g>
+  <text x="60" y="299" class="ax" text-anchor="end">0.00</text>
+  <text x="60" y="239" class="ax" text-anchor="end">0.04</text>
+  <text x="60" y="179" class="ax" text-anchor="end">0.08</text>
+  <text x="60" y="119" class="ax" text-anchor="end">0.12</text>
+  <text x="60" y="59"  class="ax" text-anchor="end">0.16</text>
+  <text x="18" y="175" class="ax" text-anchor="middle" transform="rotate(-90 18 175)">click rate</text>
+
+  <!-- ==================== BANNER A: Q=0.04 (y=235), N=400, bonus=0.015 (top y=212, bot y=258) ==================== -->
+  <rect x="122" y="235" width="60" height="60" rx="3" fill="#b86a00" fill-opacity="0.25" stroke="#b86a00" stroke-width="1.6"/>
+  <line x1="152" y1="212" x2="152" y2="258" stroke="#1e2b3e" stroke-width="2.2"/>
+  <line x1="140" y1="258" x2="164" y2="258" stroke="#1e2b3e" stroke-width="2"/>
+  <!-- Upper bound marker -->
+  <line x1="136" y1="212" x2="168" y2="212" stroke="#1e2b3e" stroke-width="3"/>
+  <circle cx="152" cy="212" r="4.5" fill="#1e2b3e"/>
+  <text x="152" y="200" class="note">top: 0.055</text>
+  <text x="152" y="185" class="sub">clearly worse than C</text>
+  <text x="152" y="316" class="lbl">Banner A</text>
+  <text x="152" y="333" class="sub">N = 400 (sure it's poor)</text>
+
+  <!-- ==================== BANNER B: Q=0.05 (y=220), N=10, bonus=0.09 (top y=85, bot y=290) ==================== -->
+  <rect x="272" y="220" width="60" height="75" rx="3" fill="#0f8f78" fill-opacity="0.25" stroke="#0f8f78" stroke-width="1.6"/>
+  <line x1="302" y1="85" x2="302" y2="288" stroke="#e09a10" stroke-width="2.8"/>
+  <line x1="290" y1="288" x2="314" y2="288" stroke="#e09a10" stroke-width="2.2"/>
+  <!-- Highlighted UCB top -->
+  <rect x="248" y="51" width="108" height="24" rx="5" fill="#fff3d6" stroke="#e09a10" stroke-width="1.8"/>
+  <text x="302" y="67" class="hi">pick B! (top: 0.14)</text>
+  <line x1="284" y1="85" x2="320" y2="85" stroke="#e09a10" stroke-width="3.5"/>
+  <circle cx="302" cy="85" r="5.5" fill="#e09a10" stroke="#1e2b3e" stroke-width="1.5"/>
+  <text x="302" y="316" class="lbl">Banner B</text>
+  <text x="302" y="333" class="sub">N = 10 (barely tested)</text>
+
+  <!-- ==================== BANNER C: Q=0.07 (y=190), N=400, bonus=0.015 (top y=167, bot y=213) ==================== -->
+  <rect x="422" y="190" width="60" height="105" rx="3" fill="#2766c4" fill-opacity="0.30" stroke="#2766c4" stroke-width="1.6"/>
+  <line x1="452" y1="167" x2="452" y2="213" stroke="#1e2b3e" stroke-width="2.2"/>
+  <line x1="440" y1="213" x2="464" y2="213" stroke="#1e2b3e" stroke-width="2"/>
+  <!-- Upper bound marker -->
+  <line x1="436" y1="167" x2="468" y2="167" stroke="#1e2b3e" stroke-width="3"/>
+  <circle cx="452" cy="167" r="4.5" fill="#1e2b3e"/>
+  <text x="452" y="155" class="note">top: 0.085</text>
+  <text x="452" y="140" class="sub">best known so far</text>
+  <text x="452" y="316" class="lbl">Banner C</text>
+  <text x="452" y="333" class="sub">N = 400 (well tested)</text>
+
+  <!-- Bottom legend bar -->
+  <rect x="68" y="352" width="462" height="30" rx="5" fill="#f7f9fc" stroke="#d9dee5" stroke-width="1.2"/>
+  <circle cx="90" cy="367" r="4.5" fill="#e09a10" stroke="#1e2b3e" stroke-width="1.3"/>
+  <text x="102" y="371" class="ax">Top of error bar = </text>
+  <text x="206" y="371" style="font-family: Arial, Helvetica, sans-serif; font-weight: 700; font-size: 12px; fill: #1e2b3e;">upper confidence bound</text>
+  <text x="352" y="371" class="ax">(best plausible click rate)</text>
+</svg>

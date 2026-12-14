@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 315" width="560" height="315">
+  <defs>
+    <style>
+      .hd   { font-family: Arial, Helvetica, sans-serif; font-weight: 700; font-size: 13.5px; fill: #1e2b3e; text-anchor: middle; }
+      .sub  { font-family: Arial, Helvetica, sans-serif; font-size: 11.5px; fill: #4b5563; text-anchor: middle; }
+      .cell { font-family: Arial, Helvetica, sans-serif; font-weight: 700; font-size: 12px; text-anchor: middle; }
+      .mid  { font-family: Arial, Helvetica, sans-serif; font-weight: 700; font-size: 12.5px; fill: #1e2b3e; text-anchor: middle; }
+      .loop { font-family: Arial, Helvetica, sans-serif; font-weight: 700; font-size: 12.5px; fill: #0f8f78; text-anchor: middle; }
+      .chip { font-family: Arial, Helvetica, sans-serif; font-weight: 700; font-size: 11.5px; fill: #9a6400; text-anchor: middle; }
+    </style>
+    <marker id="a-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e2b3e"/>
+    </marker>
+    <marker id="a-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f8f78"/>
+    </marker>
+  </defs>
+
+  <!-- ==================== LEFT TABLE: CURRENT V_k ==================== -->
+  <!-- Header + chip (2) -->
+  <circle cx="56" cy="22" r="10.5" fill="#fff3d1" stroke="#e09a10" stroke-width="1.8"/>
+  <text x="56" y="26" class="chip">2</text>
+  <text x="128" y="26" class="hd">Current table V<tspan dy="3" font-size="10">k</tspan></text>
+
+  <!-- 3x3 grid at x=30, y=42, tile=54x54, gap=5 => total 172x172 -->
+  <!-- Row 0 -->
+  <rect x="30"  y="42" width="54" height="54" rx="5" fill="#eef2f6"/>
+  <rect x="89"  y="42" width="54" height="54" rx="5" fill="#e8f1fb" stroke="#2766c4" stroke-width="1.8"/>
+  <text x="116" y="73" class="cell" fill="#2766c4">V<tspan dy="3" font-size="9">k</tspan><tspan dy="-3">(s')</tspan></text>
+  <rect x="148" y="42" width="54" height="54" rx="5" fill="#eef2f6"/>
+
+  <!-- Row 1 -->
+  <rect x="30"  y="101" width="54" height="54" rx="5" fill="#e8f1fb" stroke="#2766c4" stroke-width="1.8"/>
+  <text x="57"  y="132" class="cell" fill="#2766c4">V<tspan dy="3" font-size="9">k</tspan><tspan dy="-3">(s')</tspan></text>
+  <rect x="89"  y="101" width="54" height="54" rx="5" fill="#ffffff" stroke="#8a8f98" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <text x="116" y="132" class="cell" fill="#4b5563">s</text>
+  <rect x="148" y="101" width="54" height="54" rx="5" fill="#e8f1fb" stroke="#2766c4" stroke-width="1.8"/>
+  <text x="175" y="132" class="cell" fill="#2766c4">V<tspan dy="3" font-size="9">k</tspan><tspan dy="-3">(s')</tspan></text>
+
+  <!-- Row 2 -->
+  <rect x="30"  y="160" width="54" height="54" rx="5" fill="#eef2f6"/>
+  <rect x="89"  y="160" width="54" height="54" rx="5" fill="#e8f1fb" stroke="#2766c4" stroke-width="1.8"/>
+  <text x="116" y="191" class="cell" fill="#2766c4">V<tspan dy="3" font-size="9">k</tspan><tspan dy="-3">(s')</tspan></text>
+  <rect x="148" y="160" width="54" height="54" rx="5" fill="#eef2f6"/>
+
+  <text x="116" y="232" class="sub">read neighbours</text>
+
+  <!-- ==================== CENTER ARROW: BELLMAN UPDATE ==================== -->
+  <line x1="216" y1="128" x2="340" y2="128" stroke="#1e2b3e" stroke-width="3" stroke-linecap="round" marker-end="url(#a-navy)"/>
+  <text x="280" y="114" class="mid">one sweep</text>
+  <text x="280" y="148" class="sub">max over 4 moves</text>
+  <text x="280" y="163" class="sub">(every tile s)</text>
+
+  <!-- ==================== RIGHT TABLE: UPDATED V_{k+1} ==================== -->
+  <!-- Header + chip (1) -->
+  <circle cx="384" cy="22" r="10.5" fill="#fff3d1" stroke="#e09a10" stroke-width="1.8"/>
+  <text x="384" y="26" class="chip">1</text>
+  <text x="456" y="26" class="hd">New table V<tspan dy="3" font-size="10">k+1</tspan></text>
+
+  <!-- 3x3 grid at x=358, y=42 -->
+  <!-- Row 0 -->
+  <rect x="358" y="42" width="54" height="54" rx="5" fill="#eef2f6"/>
+  <rect x="417" y="42" width="54" height="54" rx="5" fill="#eef2f6"/>
+  <rect x="476" y="42" width="54" height="54" rx="5" fill="#eef2f6"/>
+
+  <!-- Row 1 -->
+  <rect x="358" y="101" width="54" height="54" rx="5" fill="#eef2f6"/>
+  <rect x="417" y="101" width="54" height="54" rx="5" fill="#fff3d1" stroke="#e09a10" stroke-width="2.4"/>
+  <text x="444" y="132" class="cell" fill="#9a6400">V<tspan dy="3" font-size="9">k+1</tspan><tspan dy="-3">(s)</tspan></text>
+  <rect x="476" y="101" width="54" height="54" rx="5" fill="#eef2f6"/>
+
+  <!-- Row 2 -->
+  <rect x="358" y="160" width="54" height="54" rx="5" fill="#eef2f6"/>
+  <rect x="417" y="160" width="54" height="54" rx="5" fill="#eef2f6"/>
+  <rect x="476" y="160" width="54" height="54" rx="5" fill="#eef2f6"/>
+
+  <text x="444" y="232" class="sub">write new value</text>
+
+  <!-- ==================== REPEAT LOOP ARROW AT BOTTOM ==================== -->
+  <path d="M 444,242 L 444,261 Q 444,273 432,273 L 128,273 Q 116,273 116,261 L 116,248" fill="none" stroke="#0f8f78" stroke-width="2.5" stroke-linecap="round" marker-end="url(#a-teal)"/>
+  <rect x="196" y="261" width="168" height="24" rx="12" fill="#e6f5f2" stroke="#0f8f78" stroke-width="1.4"/>
+  <text x="280" y="277" class="loop">repeat until converged</text>
+  <text x="280" y="303" class="sub">start at V<tspan dy="2.5" font-size="9">0</tspan><tspan dy="-2.5"> = 0 · error shrinks by × γ each sweep</tspan></text>
+</svg>
