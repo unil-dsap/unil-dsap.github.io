@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sample final exam — DSAP 2026, Part 2</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>
+:root { --blue:#0f6cbf; --ink:#1d2125; --muted:#6a737b; --line:#dee2e6; --info:#f8f9fa;
+        --content:#e7f3f5; --ok:#357a32; --okbg:#d7e4d6; --bad:#ca3120; --badbg:#f4d6d2; --part:#f0ad4e; }
+* { box-sizing:border-box; }
+body { margin:0; font:15px/1.55 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color:var(--ink); background:#fff; }
+header { background:#fff; border-bottom:1px solid var(--line); padding:10px 24px; display:flex; gap:16px; align-items:center; flex-wrap:wrap; }
+header .brand { font-weight:600; color:var(--blue); }
+header .crumbs { color:var(--muted); font-size:13px; }
+header .tools { margin-left:auto; display:flex; gap:12px; align-items:center; font-size:13px; flex-wrap:wrap; }
+.btn { background:var(--blue); color:#fff; border:0; border-radius:6px; padding:7px 14px; font:inherit; cursor:pointer; }
+.btn.sec { background:#ced4da; color:var(--ink); }
+.btn:disabled { opacity:.5; cursor:default; }
+.banner { max-width:1320px; margin:14px auto 0; padding:10px 24px 0; }
+.banner-box { background:#f3f7fb; border:1px solid #d1e3f4; border-radius:8px; padding:10px 14px; font-size:13.5px; color:#213547; }
+.banner-box.warn { background:#fcf3d9; border-color:#e0c56e; font-size:15px; margin-bottom:8px; }
+.banner-box.warn ul { margin:6px 0 0; padding-left:20px; }
+.banner-box.warn li { margin:3px 0; }
+.wrap { display:flex; gap:24px; padding:18px 24px 36px; align-items:flex-start; max-width:1320px; margin:0 auto; }
+main { flex:1; min-width:0; }
+aside { width:250px; flex:none; position:sticky; top:12px; border:1px solid var(--line); border-radius:8px; padding:12px; }
+aside h3 { margin:0 0 8px; font-size:15px; }
+.timer { font-size:13px; margin-bottom:10px; padding:6px 8px; background:var(--info); border-radius:6px; font-variant-numeric:tabular-nums; }
+.navgrid { display:flex; flex-wrap:wrap; gap:5px; }
+.navbtn { width:30px; height:36px; border:1px solid #8f959e; border-radius:4px; background:#fff; font-size:12px; cursor:pointer;
+          display:flex; flex-direction:column; justify-content:flex-start; align-items:center; padding:2px 0 0; position:relative; }
+.navbtn::after { content:""; position:absolute; left:0; right:0; bottom:0; height:9px; background:#fff; border-top:1px solid #ddd; border-radius:0 0 3px 3px; }
+.navbtn.answered::after { background:#8f959e; }
+.navbtn.current { outline:2px solid var(--blue); }
+.navbtn.flagged { border-color:var(--bad); }
+.navbtn.r-ok::after { background:var(--ok); } .navbtn.r-bad::after { background:var(--bad); } .navbtn.r-part::after { background:var(--part); }
+.navsec { font-size:12px; color:var(--muted); width:100%; margin:6px 0 2px; font-weight:600; }
+aside .finish { margin-top:12px; font-size:13px; }
+aside .finish a { color:var(--blue); cursor:pointer; }
+.que { display:flex; gap:12px; margin-bottom:24px; }
+.que .info { width:150px; flex:none; background:var(--info); border:1px solid var(--line); border-radius:6px; padding:10px; font-size:13px; align-self:flex-start; }
+.que .info .no { font-size:15px; } .que .info .no b { font-size:20px; }
+.que .info .flag { color:var(--blue); cursor:pointer; margin-top:6px; display:inline-block; }
+.que .content { flex:1; min-width:0; }
+.que .formulation { background:var(--content); border-radius:6px; padding:14px 16px; }
+.que .formulation p { margin:0 0 10px; }
+.secthead { font-size:20px; margin:4px 0 16px; font-weight:600; }
+pre.code { background:#fff; border:1px solid #c8d6da; border-radius:4px; padding:8px 0; margin:8px 0 12px; overflow-x:auto;
+           font:13.5px/1.45 Menlo, Consolas, "Courier New", monospace; }
+pre.code .ln { display:block; padding:0 12px 0 0; white-space:pre; }
+pre.code .no { display:inline-block; width:2.4em; text-align:right; padding-right:12px; margin-right:10px; color:#8a9399; border-right:1px solid #e1e8ea; user-select:none; }
+code { font-family:Menlo, Consolas, monospace; font-size:.9em; background:rgba(255,255,255,.75); padding:1px 4px; border-radius:3px; }
+table.data { border-collapse:collapse; margin:8px 0 12px; background:#fff; font-size:14px; border:1px solid #c8d6da; width:100%; }
+table.data th, table.data td { border:1px solid #d5dfe2; padding:6px 10px; text-align:left; }
+table.data th { background:#f1f6f8; font-weight:600; }
+.prompt { margin:10px 0 6px; font-size:14px; color:var(--muted); }
+.answer .opt { display:flex; gap:8px; align-items:flex-start; padding:6px 8px; border-radius:4px; margin-bottom:4px; }
+.answer .opt input { margin-top:4px; }
+.answer .opt label { cursor:pointer; flex:1; min-width:0; }
+.answer .opt .letter { width:1.4em; flex:none; font-weight:500; }
+.answer .opt pre { margin:0; font:13.5px/1.4 Menlo, Consolas, monospace; white-space:pre; background:#fff; padding:6px 10px; border:1px solid #d5dfe2; border-radius:4px; display:block; overflow-x:auto; }
+.answer .opt.ok { background:var(--okbg); } .answer .opt.bad { background:var(--badbg); }
+.answer .clear { font-size:13px; color:var(--blue); cursor:pointer; margin-top:6px; display:inline-block; }
+table.match { border-collapse:collapse; width:100%; }
+table.match td { padding:7px 8px; vertical-align:top; border-bottom:1px solid #cfe0e3; }
+table.match td:last-child { width:45%; }
+select { font:inherit; padding:4px 6px; border:1px solid #8f959e; border-radius:4px; background:#fff; max-width:100%; }
+select.inline { font:13.5px Menlo, Consolas, monospace; padding:1px 4px; }
+.blank { margin:8px 0; padding:8px 10px; background:rgba(255,255,255,.55); border-radius:4px; }
+.blank .bprompt { margin-bottom:4px; }
+.mark.ok { color:var(--ok); font-weight:700; } .mark.bad { color:var(--bad); font-weight:700; }
+.outcome { background:#fcf3d9; border:1px solid #f0dfad; border-radius:6px; padding:10px 14px; margin-top:10px; font-size:14px; }
+.outcome ul, .outcome ol { margin:6px 0 0; padding-left:20px; }
+.reviewbox { background:var(--info); border:1px solid var(--line); border-radius:8px; padding:12px 16px; margin-bottom:20px; }
+.reviewbox table { border-collapse:collapse; width:100%; font-size:14px; }
+.reviewbox td { padding:4px 8px; border-bottom:1px solid var(--line); }
+.reviewbox td:first-child { font-weight:600; width:180px; }
+.pager { display:flex; justify-content:space-between; margin-top:16px; }
+</style></head><body>
+<header>
+  <span class="brand">UNIL HEC · DSAP 2026</span>
+  <span class="crumbs">Sample final exam — Part 2 (sessions 9–14) · 15 questions (the exam has 36) · ungraded</span>
+  <div class="tools">
+    <label><input type="checkbox" id="onepage"> Show all on one page</label>
+    <button class="btn sec" id="restart">New attempt</button>
+  </div>
+</header>
+<div class="banner">
+  <div class="banner-box warn">
+    <strong>This is a sample. It is not the exam.</strong>
+    <ul>
+      <li><b>It is shorter.</b> The sample has 15 questions and takes about 45 minutes. The final exam has <b>36 questions</b> and lasts <b>2 hours</b>. Plan your time for 36 questions, not 15.</li>
+      <li><b>It does not have every topic.</b> Some topics and question types from sessions 9–14 are not in this sample. They can still be on the exam.</li>
+      <li><b>The exam questions are different.</b> Use the sample to see the format and the level, not to learn these exact questions.</li>
+    </ul>
+  </div>
+  <div class="banner-box">
+    <strong>Ungraded practice.</strong> The questions go from easy to hard, with the same Moodle question types as the exam. Click <em>Finish attempt …</em> at any time to see your score and the explanations.
+  </div>
+</div>
+<div class="wrap">
+  <main id="main"></main>
+  <aside>
+    <h3>Quiz navigation</h3>
+    <div class="timer" id="timer">Suggested time 0:45:00</div>
+    <div class="navgrid" id="nav"></div>
+    <div class="finish"><a id="finishLink">Finish attempt …</a></div>
+  </aside>
+</div>
+<script>
+const BANK = [{"id": "S01", "tier": "easy", "points": 1, "qtype": "multichoice", "variant": {"stem": "<p>An analyst computes the sample correlation between daily temperature deviation $x_t$ (from comfortable $20^\\circ\\text{C}$) and daily building energy use $y_t$ across $300$ days, gets $r_{xy} = 0.00$ and least-squares slope $b = 0.00$, and reports that temperature has <strong>no relationship</strong> with energy use. When you plot the scatter cloud, the points trace a sharp symmetric U-shape (high energy use on both hot and cold days). Why did $r_{xy} = 0.00$ miss this?</p>", "table": null, "code": null, "explain": "Summary statistics like $r_{xy}$, $b$, and $R^2$ compress a cloud into a straight-line summary. A clean U-shape has $r_{xy} = 0$ because the left downward half and right upward half cancel — which is why you always plot the scatter cloud first.", "as_code": false, "options": [{"text": "Correlation measures only straight-line co-movement, so symmetric upward and downward sides of a curve cancel to $0$; always plot first.", "ok": true}, {"text": "Sample correlation fails whenever $x_t$ takes negative values, so shifting temperature into Kelvin would raise $r_{xy}$ close to $+1.0$.", "ok": false}, {"text": "A sample of $300$ days is too small for correlation to detect curved patterns, whereas $3{,}000$ days would make $r_{xy}$ jump toward $+0.9$.", "ok": false}, {"text": "Least squares forced the slope to $0.00$ because energy use and temperature use different units, which cancels out $r_{xy}$ without standardisation.", "ok": false}]}}, {"id": "S02", "tier": "easy", "points": 1, "qtype": "multichoice", "variant": {"stem": "<p>A hospital evaluates a screening classifier for a rare condition present in <strong>$2\\%$</strong> of $2{,}000$ patients ($40$ sick, $1{,}960$ healthy). The vendor advertises <strong>$98.0\\%$ test accuracy</strong> without showing any other metric. Why is $98.0\\%$ test accuracy unconvincing on its own?</p>", "table": null, "code": null, "explain": "Under strong class imbalance ($98\\%$ healthy vs $2\\%$ sick), the trivial baseline 'never raise an alarm' already gets $98\\%$ accuracy with $0\\%$ recall. Always compare against the base rate and inspect recall, precision, $F_1$, or ROC–AUC.", "as_code": false, "options": [{"text": "A trivial rule that predicts 'healthy' for every patient already scores $98.0\\%$ accuracy while catching $0$ of the $40$ sick patients ($0\\%$ recall).", "ok": true}, {"text": "Test accuracy must exceed $99.5\\%$ on medical data before recall can be positive, so the vendor simply needs to train the same model for more epochs.", "ok": false}, {"text": "High accuracy on a $2\\%$ base rate automatically implies $100\\%$ recall on sick patients, leaving only false alarms on healthy patients unchecked.", "ok": false}, {"text": "Accuracy is misleading only because $2{,}000$ patients is small; on $200{,}000$ patients, the 'always healthy' baseline would drop toward $50\\%$.", "ok": false}]}}, {"id": "S03", "tier": "easy", "points": 1, "qtype": "matching", "variant": {"stem": "<p>Match each Generative Adversarial Network (GAN) concept from Session 13 to the description that fits it best. (One choice is not used.)</p>", "table": null, "code": null, "explain": "A GAN pairs a forger $G(z)$ with a classifier detective $D(x)$, aiming for the equilibrium where $D(x) \\approx 0.5$ everywhere; finished fakes are evaluated using a fresh held-out detective trained from scratch. (The unused choice is k-means.)", "items": [{"text": "Forger / generator $G(z)$", "answer": "Maps random noise z into synthetic samples trained to fool the detective", "answer_html": "Maps random noise z into synthetic samples trained to fool the detective"}, {"text": "Detective / discriminator $D(x)$", "answer": "Binary classifier outputting the probability that x is genuine data (not fake)", "answer_html": "Binary classifier outputting the probability that x is genuine data (not fake)"}, {"text": "GAN equilibrium ($D(x) \\approx 0.5$)", "answer": "Ideal state where fakes match genuine data so the detective can only guess", "answer_html": "Ideal state where fakes match genuine data so the detective can only guess"}, {"text": "Fresh held-out detective", "answer": "Independent classifier trained from scratch to test whether finished fakes look real", "answer_html": "Independent classifier trained from scratch to test whether finished fakes look real"}], "choices": ["Assigns every point to its nearest centre by minimising squared distortion J", "Binary classifier outputting the probability that x is genuine data (not fake)", "Ideal state where fakes match genuine data so the detective can only guess", "Independent classifier trained from scratch to test whether finished fakes look real", "Maps random noise z into synthetic samples trained to fool the detective"], "items_code": false}}, {"id": "S04", "tier": "easy", "points": 1, "qtype": "multichoice", "variant": {"stem": "<p>To separate two concentric rings in 2-D (inner circle = class <code>1</code>, outer ring = class <code>0</code>), you build a neural network with <strong>$3$ hidden layers of $32$ units each</strong>, but accidentally omit the ReLU activation between layers so each layer only computes a linear matrix step ($H_1 = X W_1 + b_1$, $H_2 = H_1 W_2 + b_2$, $H_3 = H_2 W_3 + b_3$, then sigmoid output). What happens during training?</p>", "table": null, "code": null, "explain": "A linear function of a linear function is still linear: $H_3 = X W_{\\text{eff}} + b_{\\text{eff}}$. Without a nonlinear activation such as ReLU between layers, even a $3$-hidden-layer network has no more expressive power than a single straight line.", "as_code": false, "options": [{"text": "Stacking linear layers collapses to one single linear step, so the network can still draw only a straight line and fails on the rings.", "ok": true}, {"text": "The $3 \\times 32$ hidden units bend around the inner ring automatically, because multiplying three weight matrices creates cubic curves in $x$.", "ok": false}, {"text": "Omitting ReLU makes the network overfit the training rings immediately, reaching $100\\%$ training accuracy but failing on unseen test points.", "ok": false}, {"text": "Backpropagation breaks with zero gradients from step $1$ whenever ReLU is removed, leaving every weight frozen at its initial random value.", "ok": false}]}}, {"id": "S05", "tier": "medium", "points": 2, "qtype": "multichoice", "variant": {"stem": "<p>Across $200$ summer and autumn days, regressing a café's daily iced-coffee sales $y_t$ on a nearby pharmacy's daily sunscreen sales $x_{\\text{sun}, t}$ alone gives a strong positive slope $b = 1.40$ ($R^2 = 0.61$). When you add daily maximum temperature $x_{\\text{temp}, t}$ to the same regression, $$\\hat{y}_t = a + b_{\\text{temp}} x_{\\text{temp}, t} + b_{\\text{sun}} x_{\\text{sun}, t},$$ $b_{\\text{sun}}$ drops to $0.03$ while $b_{\\text{temp}}$ is large and positive ($R^2 = 0.74$). Why did $b_{\\text{sun}}$ collapse?</p>", "table": null, "code": null, "explain": "In multiple regression, each slope measures what its column adds <strong>holding the other columns fixed</strong>. Once temperature is controlled for, sunscreen sales carry virtually no extra signal for iced coffee — hot weather was the shared driver behind both.", "as_code": false, "options": [{"text": "Holding temperature fixed, sunscreen sales add almost nothing; the single-variable slope only reflected shared hot weather driving both.", "ok": true}, {"text": "Adding a second column in multiple regression always shrinks the first slope toward zero because the two slopes must sum to $R^2 = 0.74$.", "ok": false}, {"text": "Temperature and sunscreen sales created the dummy trap, forcing least squares to drop sunscreen by setting $b_{\\text{sun}}$ near zero automatically.", "ok": false}, {"text": "Because $R^2$ rose from $0.61$ to $0.74$, sunscreen sales now explain $74\\%$ of iced-coffee sales while temperature accounts for the remaining $26\\%$.", "ok": false}]}}, {"id": "S06", "tier": "medium", "points": 2, "qtype": "multichoice", "variant": {"stem": "<p>A trained credit-card fraud classifier achieves <strong>test ROC–AUC $= 0.91$</strong> on a dataset with $1\\%$ fraud. Currently the team blocks any transaction with $\\hat{p}(x) \\ge 0.15$, catching most fraud but frustrating many honest customers with false declines. To cut false declines, the team <strong>raises</strong> the blocking threshold from $t = 0.15$ to $t = 0.60$ <strong>without retraining</strong> the model. What happens?</p>", "table": null, "code": null, "explain": "Raising $t$ from $0.15$ to $0.60$ requires stronger evidence before blocking a card: both false positives and true positives can only stay the same or drop (so recall cannot rise). Because ROC–AUC summarises ranking across <em>all</em> thresholds at once, it stays exactly $0.91$.", "as_code": false, "options": [{"text": "The same or fewer cards are blocked: false declines cannot rise, fraud recall cannot rise, and test AUC stays at $0.91$.", "ok": true}, {"text": "Raising $t$ to $0.60$ cuts false declines while simultaneously raising fraud recall and pushing test ROC–AUC above $0.95$.", "ok": false}, {"text": "Raising $t$ to $0.60$ leaves both recall and false declines unchanged because the trained model weights did not change, while test AUC drops.", "ok": false}, {"text": "Raising $t$ to $0.60$ increases false declines on honest customers because a higher cutoff forces the classifier to flag more borderline cards.", "ok": false}]}}, {"id": "S07", "tier": "medium", "points": 2, "qtype": "multichoice", "variant": {"stem": "<p>Here <code>Z</code> is a 2-D NumPy array of shape <code>(n, d)</code> holding standardised features, <code>r = 0.5</code>, and <code>m = 4</code>. What unsupervised clustering step does this snippet compute?</p>", "table": null, "code": ["diff = Z[:, None, :] - Z[None, :, :]", "D = np.sqrt((diff ** 2).sum(axis=2))", "near = (D <= r)", "counts = near.sum(axis=1)", "g1 = counts >= m", "g2 = (~g1) & (near[:, g1].any(axis=1))", "g3 = (~g1) & (~g2)"], "explain": "<code>D</code> holds all pairwise Euclidean distances and <code>counts</code> counts how many points (itself included) lie within radius <code>r</code>. Points with $\\ge m$ neighbours (<code>g1</code>) are <strong>core</strong>, non-core points within <code>r</code> of a core point (<code>g2</code>) are <strong>border</strong>, and the rest (<code>g3</code>) are <strong>noise</strong>.", "as_code": false, "options": [{"text": "<strong>DBSCAN</strong> point classification into dense <strong>core</strong> points (<code>g1</code>), edge <strong>border</strong> points (<code>g2</code>), and isolated <strong>noise</strong> points (<code>g3</code>).", "ok": true}, {"text": "One <strong>k-means</strong> assignment step splitting <code>Z</code> into <code>m = 4</code> clusters around random starting centres.", "ok": false}, {"text": "Computing the <strong>silhouette score</strong> $s_i = (b_i - a_i) / \\max(a_i, b_i)$ for each observation using its own cluster and nearest other cluster.", "ok": false}, {"text": "Finding the top <code>m = 4</code> <strong>principal components</strong> of <code>Z</code> by computing the pairwise covariance matrix <code>D</code>.", "ok": false}]}}, {"id": "S08", "tier": "medium", "points": 2, "qtype": "multichoice", "variant": {"stem": "<p>You train a GAN on $10$ classes of handwritten digits (<code>0</code>–<code>9</code>). When you sample $500$ synthetic images from fresh random noise vectors $z$, almost every generated image is a sharp, convincing <code>'3'</code> or <code>'8'</code> — digits <code>0, 1, 2, 4, 5, 6, 7, 9</code> virtually never appear. What failure happened, and why did the GAN objective allow the forger $G$ to settle there?</p>", "table": null, "code": null, "explain": "In a GAN, the forger's loss checks whether <em>each individual</em> fake fools $D$, not whether a whole batch covers all $10$ digit classes — so $G$ can crowd onto a couple of safe modes (<strong>mode collapse</strong>) and abandon the rest.", "as_code": false, "options": [{"text": "<strong>Mode collapse</strong>: the detective scores each fake on its own rather than checking batch variety, so making only a couple of sharp digits still earns high reward.", "ok": true}, {"text": "<strong>Exact memorisation</strong>: $G$ copied the entire training set verbatim, leaving only <code>'3'</code> and <code>'8'</code> visible because those two digits have the most dark pixels.", "ok": false}, {"text": "<strong>Equilibrium convergence</strong>: reaching $D(x) = 0.5$ across all $10$ digits forced $G$ to stop updating and keep outputting only its two earliest guesses.", "ok": false}, {"text": "<strong>Underfitting from too few weights</strong>: $G$ has too few parameters to draw curved strokes, so it can never produce digits like <code>'0'</code> or <code>'6'</code>.", "ok": false}]}}, {"id": "S09", "tier": "medium", "points": 2, "qtype": "multichoice", "variant": {"stem": "<p>A medical centre tests $3$ candidate treatments across $5{,}000$ incoming patients sequentially (learning while treating), comparing a <strong>50/50-style equal split</strong>, <strong>fixed $\\varepsilon$-greedy</strong> ($\\varepsilon = 0.10$), and <strong>Upper Confidence Bound (UCB)</strong>, which adds a shrinking uncertainty bonus to each treatment's current success estimate. Why does UCB treat fewer patients with inferior options over the full $5{,}000$ patients than both fixed $\\varepsilon$-greedy and an equal split?</p>", "table": null, "code": null, "explain": "An equal split keeps assigning $2/3$ of all patients to inferior treatments, and fixed $\\varepsilon = 0.10$ keeps spending $10\\%$ of every future cohort on blind random picks (most of them inferior). UCB's uncertainty bonus shrinks with each treatment's count $N_a$, exploring under-tested options while concentrating patients on the best treatment.", "as_code": false, "options": [{"text": "Equal splits test bad treatments forever and fixed $\\varepsilon$-greedy keeps spending $10\\%$ of patients on blind random picks, while UCB shrinks bonuses as counts grow.", "ok": true}, {"text": "UCB explores completely randomly for the first $2{,}500$ patients and then locks permanently onto one treatment, whereas $\\varepsilon$-greedy never updates estimates.", "ok": false}, {"text": "UCB assigns a larger exploration bonus to treatments that have already been given to the <em>most</em> patients, stopping inferior options from ever being tested twice.", "ok": false}, {"text": "Fixed $\\varepsilon$-greedy fails because it needs the true cure probabilities in advance, whereas UCB is the only method that learns purely from patient outcomes.", "ok": false}]}}, {"id": "S10", "tier": "hard", "points": 3, "qtype": "cloze", "variant": {"stem": "<p>You fit polynomial and multiple regressions predicting monthly apartment rent $y_t$ (in hundreds of CHF) from floor area $x_t$ (in $\\text{m}^2$) on $400$ training listings and evaluate on $150$ held-out listings, plus two batch gradient-descent runs for Model B. Inspect the table and answer the three questions.</p>", "table": {"headers": ["Model / Run", "Specification", "Train MSE", "Test MSE"], "rows": [["Model A", "Degree $0$ (flat mean $\\bar{y}$)", "$4.85$", "$4.90$"], ["Model B", "Degree $1$ straight line on <code>area_m2</code>", "$1.35$", "$1.40$"], ["Model C", "<code>area_m2</code> + $6$ arbitrary listing-ID/text-length columns", "$1.27$", "$1.56$"], ["Model D", "Degree $12$ polynomial on <code>area_m2</code>", "$0.78$", "$5.90$"], ["GD Run 1 / Run 2", "Model B, $100$ steps: $\\eta = 10^{-5}$ vs $\\eta = 2.0$", "$4.12$ / $10^{19}$", "—"]]}, "code": null, "explain": "Degree $0$ is too rigid (underfitting / high bias), while degree $12$ bends to chase training noise and explodes on unseen listings (overfitting / high variance). Extra columns always lower or tie training MSE, so Occam's razor keeps Model B when test MSE worsens. And in gradient descent, too small an $\\eta$ crawls far short of $1.35$, while too large an $\\eta$ overshoots the bowl and diverges.", "blanks": [{"prompt": "Compare <strong>Model A</strong> (<code>4.85 / 4.90</code>) and <strong>Model D</strong> (<code>0.78 / 5.90</code>) against Model B (<code>1.35 / 1.40</code>). What bias–variance failure describes Model A and Model D respectively?", "answer": "Model A underfits (high bias); Model D overfits training noise (high variance)", "options": ["Model A underfits (high bias); Model D overfits training noise (high variance)", "Model A overfits training noise (high variance); Model D underfits (high bias)", "Both Model A and Model D suffer from high bias because test MSE exceeds 4.0", "Model D is the strongest model because its training MSE (0.78) is lowest overall"]}, {"prompt": "Adding $6$ arbitrary listing columns in <strong>Model C</strong> lowered training MSE from $1.35$ to $1.27$, yet raised test MSE from $1.40$ to $1.56$. Following <strong>Occam's razor</strong>, what should you do?", "answer": "Keep simpler Model B: extra columns can fit chance training noise, so test MSE governs", "options": ["Keep simpler Model B: extra columns can fit chance training noise, so test MSE governs", "Choose Model C: any drop in training MSE proves the extra columns carry true rent signal", "Switch to Model C and standardise the 6 columns so test MSE matches training MSE (1.27)", "Average Model C with Model D because combining two higher-capacity models cancels variance"]}, {"prompt": "In the two gradient-descent runs for Model B, <strong>Run 1</strong> ($\\eta = 10^{-5}$) stopped at MSE $4.12$ while <strong>Run 2</strong> ($\\eta = 2.0$) shot up to $10^{19}$. What caused each outcome?", "answer": "Run 1's tiny η moved far too slowly to reach 1.35; Run 2's huge η bounced farther past the valley bottom", "options": ["Run 1's tiny η moved far too slowly to reach 1.35; Run 2's huge η bounced farther past the valley bottom", "Run 1 stopped because linear MSE has a flat plateau at 4.12; Run 2 converged to exact least squares", "Run 1 overfitted the 400 listings; Run 2 underfitted because large η forces every weight to zero", "Both runs failed because gradient descent cannot minimise squared error on continuous area values"]}]}}, {"id": "S11", "tier": "hard", "points": 3, "qtype": "multichoice", "variant": {"stem": "<p>We want to fit 1-D <strong>logistic regression</strong> $\\hat{p}_t = \\sigma(a + b x_t)$ to a standardised 1-D NumPy feature array <code>x</code> and binary labels <code>y</code> in $\\{0, 1\\}$ by minimising binary log loss for $200$ steps of gradient descent with learning rate <code>eta = 0.5</code>. Which snippet is completely correct?</p>", "table": null, "code": null, "explain": "Logistic regression passes $a + bx$ through the sigmoid <code>1 / (1 + np.exp(-(a + b * x)))</code> so $\\hat{p}_t \\in (0, 1)$, computes <code>err = (p - y) / len(y)</code>, and steps downhill by subtracting <code>eta</code> times each gradient.", "as_code": true, "options": [{"text": "a, b = 0.0, 0.0\nfor _ in range(200):\n    p = 1 / (1 + np.exp(-(a + b * x)))\n    err = (p - y) / len(y)\n    a = a - eta * err.sum()\n    b = b - eta * (err * x).sum()", "ok": true}, {"text": "a, b = 0.0, 0.0\nfor _ in range(200):\n    p = a + b * x\n    err = (p - y) / len(y)\n    a = a - eta * err.sum()\n    b = b - eta * (err * x).sum()", "ok": false}, {"text": "a, b = 0.0, 0.0\nfor _ in range(200):\n    p = 1 / (1 + np.exp(-(a + b * x)))\n    err = (y - p) / len(y)\n    a = a - eta * err.sum()\n    b = b - eta * (err * x).sum()", "ok": false}, {"text": "a, b = 0.0, 0.0\nfor _ in range(200):\n    p = a + b * x\n    err = (y - p) / len(y)\n    a = a - eta * err.sum()\n    b = b - eta * (err * x).sum()", "ok": false}]}}, {"id": "S12", "tier": "hard", "points": 3, "qtype": "cloze", "variant": {"stem": "<p>An engineering team runs <strong>k-means</strong> and <strong>standardised PCA</strong> on a database of municipal energy &amp; weather stations (no labels $y$) and summarises three runs in the table below. Answer the three diagnostic questions.</p>", "table": {"headers": ["Run", "Features &amp; setup", "Observed output"], "rows": [["Run 1 (k-means)", "Raw <code>annual_kwh</code> ($10^6$–$10^8$) + <code>winter_temp_c</code> ($-5$ to $12$), $k=3$", "Groups split purely by <code>annual_kwh</code>; winter temperature has virtually no effect"], ["Run 2 (k-means)", "Standardised <code>(wind_speed, humidity)</code> — scatter shows one smooth round cloud with no gaps", "k-means ($k=3$) still returns $3$ neat groups with a weak silhouette ($0.30$)"], ["Run 3 (standardised PCA)", "$10$ standardised regional power-demand sensors (each variance $1$)", "PC1 explains <strong>$62\\%$</strong> of total variance; PC2–PC10 drop sharply"]]}, "code": null, "explain": "Raw <code>annual_kwh</code> dwarfs <code>winter_temp_c</code> in Euclidean distance until both columns are standardised. k-means always partitions any cloud into $k$ slices even when no real groups exist (always plot first and check silhouette). And on $10$ independent standardised columns, each PC carries $1/10 = 10\\%$ of variance, so PC1 $= 62\\%$ exposes a strong shared regional demand factor.", "blanks": [{"prompt": "Why did <strong>Run 1</strong> effectively ignore <code>winter_temp_c</code> ($-5$ to $12$) when forming clusters?", "answer": "Euclidean distance is swamped by raw kWh scale (millions² vs tens²); standardise first", "options": ["Euclidean distance is swamped by raw kWh scale (millions² vs tens²); standardise first", "Negative winter temperatures cancel out positive ones inside squared Euclidean distance", "k-means always ranks columns alphabetically and gives primary weight to the first column", "Using k = 3 limits k-means to clustering along whichever column has the largest maximum"]}, {"prompt": "In <strong>Run 2</strong>, the scatter plot shows one smooth round cloud with no gaps, yet k-means ($k = 3$) still returns $3$ neat groups with a weak silhouette ($0.30$). Why?", "answer": "k-means always cuts data into k slices, even when there is only one cloud", "options": ["k-means always cuts data into k slices, even when there is only one cloud", "k-means found 3 real weather regimes that a 2-D scatter plot cannot reveal", "k-means only returns 3 groups when 3 separate clusters truly exist in data", "Standardising wind and humidity erased the real gaps between the 3 groups"]}, {"prompt": "In <strong>Run 3</strong> ($10$ standardised sensors), what share of variance would each component explain if the $10$ sensors moved independently, and what does <strong>PC1 $= 62\\%$</strong> reveal?", "answer": "Independent sensors give ~10% (1/10) each; PC1 = 62% reveals one dominant regional factor", "options": ["Independent sensors give ~10% (1/10) each; PC1 = 62% reveals one dominant regional factor", "Independent sensors put ~60% on PC1 by default; PC1 = 62% confirms the sensors are unrelated", "Independent sensors leave total variance equal to 1; PC1 = 62% means 6 of 10 sensors are identical", "Independent sensors force PC1 to 100%; PC1 = 62% warns that 4 sensors contain missing values"]}]}}, {"id": "S13", "tier": "hard", "points": 3, "qtype": "cloze", "variant": {"stem": "<p>You review three neural-network experiments from a team training classifiers on noisy industrial sensor tables and $28 \\times 28$ grayscale product icons, summarised below. Answer the three diagnostic questions.</p>", "table": {"headers": ["Experiment", "Architecture &amp; setup", "Observed result"], "rows": [["Exp 1 (MLP)", "$64$-unit ReLU MLP on $120$ noisy 3-class sensor rows, $1{,}200$ epochs", "Train cross-entropy falls to $0.02$; validation loss bottoms at $0.41$ (epoch $180$) then climbs to $1.35$"], ["Exp 2 (10-layer net)", "$10$-hidden-layer sigmoid network ($0 &lt; \\sigma'(z) \\le 0.25$) on balanced data", "Layer-1 weight gradients are $10^{-5}\\times$ smaller than layer-10 gradients; early layers barely move"], ["Exp 3 (CNN vs MLP)", "$28 \\times 28$ icons shifted slightly left/right across test images", "A CNN with shared $3 \\times 3$ filters needs far fewer weights and beats a dense MLP"]]}, "code": null, "explain": "Training past epoch $180$ memorises noisy sensor points, driving validation cross-entropy up; early stopping halts near the validation minimum and dropout randomly switches off hidden units during training only. Across $10$ sigmoid layers, chaining derivatives $\\le 0.25$ shrinks early-layer gradients exponentially (fixed by ReLU). And CNN weight sharing cuts parameter count while detecting shifted local strokes anywhere in the image.", "blanks": [{"prompt": "In <strong>Exp 1</strong>, what causes validation loss to climb from $0.41$ to $1.35$ after epoch $180$, and how do <strong>early stopping</strong> and <strong>dropout</strong> fight it?", "answer": "Overfitting noisy rows; stop near epoch 180 or randomly switch off hidden units in training", "options": ["Overfitting noisy rows; stop near epoch 180 or randomly switch off hidden units in training", "Underfitting noisy rows; train to epoch 5,000 and double the hidden layer size to 128 units", "Vanishing gradients; keep every unit active in training and drop half at test time instead", "Wrong output loss; replace softmax cross-entropy with squared error to flatten validation loss"]}, {"prompt": "In <strong>Exp 2</strong>, why are layer-1 gradients $10^{-5}\\times$ smaller than layer-10 gradients in the $10$-layer sigmoid network, and what activation fixes this?", "answer": "Vanishing gradients: chaining sigmoid slopes ≤ 0.25 shrinks backprop signals; switch to ReLU", "options": ["Vanishing gradients: chaining sigmoid slopes ≤ 0.25 shrinks backprop signals; switch to ReLU", "Gradient explosion: multiplying slopes ≤ 0.25 across 10 layers makes layer 10 blow up; lower η", "Symmetry lock: balanced binary classes force every sigmoid derivative to equal exact zero", "Linear collapse: 10 sigmoid layers simplify algebraically to one straight line; add more layers"]}, {"prompt": "In <strong>Exp 3</strong>, why does sliding a shared $3 \\times 3$ filter in a <strong>CNN</strong> outperform a flat dense MLP on slightly shifted $28 \\times 28$ icons?", "answer": "Weight sharing slashes parameters and detects the same local stroke anywhere in the image", "options": ["Weight sharing slashes parameters and detects the same local stroke anywhere in the image", "CNNs learn a separate independent 3×3 filter at every pixel position, preventing overfitting", "CNNs flatten all 784 pixels into one vector so neighbouring pixels no longer interact", "CNNs keep every 3×3 filter frozen at equal weights 1/9, removing gradient descent on images"]}]}}, {"id": "S14", "tier": "hard", "points": 3, "qtype": "gapselect", "variant": {"stem": "<p>Complete one move of <strong>zero-sum self-play learning</strong> (like Tic-Tac-Toe in Session 14), where <code>V</code> maps each board state to its estimated value for the player who just moved there (<code>+1</code> win, <code>0</code> draw, <code>-1</code> loss, $\\gamma = 1$). Here <code>legal(board)</code> returns legal moves, <code>play(board, m, player)</code> returns the resulting board, <code>wins(after, player)</code> checks whether <code>player</code> just won, <code>other(player)</code> returns the opponent, and <code>eta</code> is the learning rate. When exploring (<code>rng.random() &lt; eps</code>), a random move is played; otherwise the player picks the move leading to the highest-value board. Choose the right Python expression for each gap.</p>", "table": null, "code": ["ms = legal(board)", "if rng.random() < eps:", "    move = ms[rng.integers(len(ms))]", "else:", "    vals = [V.get(play(board, m, player), 0.0) for m in ms]", "    move = ms[ [[1]] ]", "after = play(board, move, player)", "if wins(after, player):", "    target = 1.0", "elif not legal(after):", "    target = 0.0", "else:", "    opp = other(player)", "    opp_vals = [V.get(play(after, m, opp), 0.0) for m in legal(after)]", "    target = [[2]]", "old = V.get(after, 0.0)", "V[after] = [[3]]"], "explain": "Gap 1 selects the index of the highest-value next board (<code>int(np.argmax(vals))</code>). Gap 2 negates the opponent's best reply (<code>-max(opp_vals)</code>) because the game is zero-sum (their best board is your worst). Gap 3 moves the old estimate toward the target via <code>old + eta * (target - old)</code>.", "gaps": [{"answer": "int(np.argmax(vals))", "options": ["int(np.argmax(vals))", "int(np.argmin(vals))", "int(np.max(vals))", "0"]}, {"answer": "-max(opp_vals)", "options": ["-max(opp_vals)", "max(opp_vals)", "-min(opp_vals)", "min(opp_vals)"]}, {"answer": "old + eta * (target - old)", "options": ["old + eta * (target - old)", "old - eta * (target - old)", "old + eta * target", "target - old"]}]}}, {"id": "S15", "tier": "bonus", "points": 3, "qtype": "multichoice", "variant": {"stem": "<p>Consider the <strong>job-search</strong> optimal stopping model from Session 14 (John McCall, 1970): each week an unemployed worker receives one fresh random wage offer $w$ (drawn independently from the same distribution). Accepting pays $w$; rejecting incurs a net weekly waiting cost $c &gt; 0$ (lost income minus unemployment benefits) and moves to next week's random offer $W'$, giving the Bellman equation (with $\\gamma = 1$) $$V(w) = \\max\\!\\big(w,\\; -c + \\mathbb{E}[V(W')]\\big).$$ The optimal rule accepts any offer $w \\ge w^\\ast$, where the cutoff wage is $w^\\ast = -c + \\mathbb{E}[V(W')]$. Suppose <strong>higher unemployment benefits cut the weekly waiting cost $c$ in half</strong> (same wage distribution, no time limit). What happens to $w^\\ast$, and does $w^\\ast$ change after waiting $6$ weeks without accepting?</p>", "table": null, "code": null, "explain": "Higher unemployment benefits reduce the net cost $c$ of waiting another week, which increases the continuation value $-c + \\mathbb{E}[V(W')]$ and raises the cutoff wage $w^\\ast$ (workers hold out for better offers). With no deadline and identical weekly offer distributions, past waiting costs cannot be recovered, so $w^\\ast$ stays constant from week $1$ to week $7$.", "as_code": false, "options": [{"text": "Cutting $c$ raises $w^\\ast$ (cheaper waiting lets the worker hold out), and $w^\\ast$ stays fixed after $6$ weeks since past costs are gone and future offers match.", "ok": true}, {"text": "Cutting $c$ lowers $w^\\ast$ (the worker feels less pressure to earn a high wage), and $w^\\ast$ drops further after $6$ weeks as total waiting costs accumulate.", "ok": false}, {"text": "Cutting $c$ raises $w^\\ast$ initially, but after $6$ unsuccessful weeks $w^\\ast$ must drop because the $6$ weeks of waiting costs already paid shrink future value.", "ok": false}, {"text": "Cutting $c$ leaves $w^\\ast$ unchanged because the weekly cost $c$ cancels inside the $\\max$ operator, leaving only the average wage offer $\\mathbb{E}[W']$.", "ok": false}]}}];
+const TIER = {easy:"Part 2 — Data Science (Sample)", medium:"Part 2 — Data Science (Sample)", hard:"Part 2 — Data Science (Sample)", bonus:"Bonus (counted on top)"};
+let state;
+
+function rng(seed) { return () => { seed = (seed * 1664525 + 1013904223) % 4294967296; return seed / 4294967296; }; }
+function shuffle(a, r) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function esc(s) { return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+
+function newAttempt() {
+  const seed = Math.floor(Math.random() * 1e9), r = rng(seed);
+  state = { seed, page: 0, finished: false, start: Date.now(), answers: {}, flags: {},
+    qs: BANK.map((q, i) => {
+      const v = q.variant;
+      const order = v.options ? shuffle(v.options.map((_, k) => k), r) : null;
+      const blankOrders = v.blanks ? v.blanks.map(b => shuffle(b.options, r)) : null;
+      const gapOrders = v.gaps ? v.gaps.map(g => shuffle(g.options, r)) : null;
+      return { q, v, order, blankOrders, gapOrders, n: i + 1 };
+    }) };
+  render();
+}
+
+function key(qi, part) { return qi + ":" + part; }
+function val(qi, part) { return state.answers[key(qi, part)]; }
+
+function codeBlock(lines, gapsFor) {
+  return '<pre class="code">' + lines.map((l, i) => {
+    let t = esc(l);
+    if (gapsFor) t = t.replace(/\[\[(\d)\]\]/g, (_, g) => gapsFor(+g - 1));
+    return '<span class="ln"><span class="no">' + (i + 1) + '</span>' + t + '</span>';
+  }).join("") + '</pre>';
+}
+
+function selectHtml(qi, part, options, cls) {
+  const cur = val(qi, part), dis = state.finished ? " disabled" : "";
+  return '<select class="' + (cls || "") + '" data-part="' + part + '" data-q="' + qi + '"' + dis + '><option value="">Choose…</option>' +
+    options.map(o => '<option' + (cur === o ? " selected" : "") + ' value="' + esc(o) + '">' + esc(o) + '</option>').join("") + '</select>';
+}
+
+function grade(s, qi) {
+  const v = s.v, pts = s.q.points, t = s.q.qtype;
+  if (t === "multichoice") { const a = val(qi, "mc"); if (a === undefined) return null; return v.options[+a].ok ? pts : 0; }
+  if (t === "matching") { let ok = 0, any = false; v.items.forEach((it, k) => { const a = val(qi, "m" + k); if (a) any = true; if (a === it.answer) ok++; }); return any ? pts * ok / v.items.length : null; }
+  if (t === "cloze") { let ok = 0, any = false; v.blanks.forEach((b, k) => { const a = val(qi, "b" + k); if (a) any = true; if (a === b.answer) ok++; }); return any ? pts * ok / v.blanks.length : null; }
+  if (t === "gapselect") { let ok = 0, any = false; v.gaps.forEach((g, k) => { const a = val(qi, "g" + k); if (a) any = true; if (a === g.answer) ok++; }); return any ? pts * ok / v.gaps.length : null; }
+}
+
+function mark(ok) { return state.finished ? (ok ? ' <span class="mark ok">✓</span>' : ' <span class="mark bad">✗</span>') : ""; }
+
+function questionHtml(s, qi) {
+  const q = s.q, v = s.v, t = q.qtype, fin = state.finished;
+  let h = "";
+  if (v.stem) h += v.stem;
+  if (v.table) {
+    h += '<table class="data"><thead><tr>' + v.table.headers.map(c => '<th>' + c + '</th>').join("") + '</tr></thead><tbody>' +
+         v.table.rows.map(r => '<tr>' + r.map(c => '<td>' + c + '</td>').join("") + '</tr>').join("") + '</tbody></table>';
+  }
+  if (t === "gapselect") {
+    h += codeBlock(v.code, g => selectHtml(qi, "g" + g, s.gapOrders[g], "inline") + (fin ? mark(val(qi, "g" + g) === v.gaps[g].answer) : ""));
+  } else if (v.code) {
+    h += codeBlock(v.code);
+  }
+  h += '<div class="answer">';
+  if (t === "multichoice") {
+    h += '<div class="prompt">Select one:</div>';
+    s.order.forEach((k, pos) => {
+      const o = v.options[k], checked = val(qi, "mc") === String(k);
+      const cls = fin && checked ? (o.ok ? " ok" : " bad") : (fin && o.ok ? " ok" : "");
+      const body = v.as_code ? "<pre>" + esc(o.text) + "</pre>" : o.text;
+      h += '<div class="opt' + cls + '"><input type="radio" name="q' + qi + '" id="q' + qi + 'o' + k + '" data-q="' + qi + '" data-part="mc" value="' + k + '"' +
+           (checked ? " checked" : "") + (fin ? " disabled" : "") + '><span class="letter">' + "abcdef"[pos] + '.</span><label for="q' + qi + 'o' + k + '">' + body + '</label></div>';
+    });
+    if (!fin && val(qi, "mc") !== undefined) h += '<span class="clear" data-clear="' + qi + '">Clear my choice</span>';
+  } else if (t === "matching") {
+    h += '<table class="match">' + v.items.map((it, k) => {
+      const left = v.items_code ? "<code>" + esc(it.text) + "</code>" : it.text;
+      return '<tr><td>' + left + '</td><td>' + selectHtml(qi, "m" + k, v.choices) + (fin ? mark(val(qi, "m" + k) === it.answer) : "") + '</td></tr>';
+    }).join("") + '</table>';
+  } else if (t === "cloze") {
+    v.blanks.forEach((b, k) => {
+      h += '<div class="blank"><div class="bprompt"><strong>' + (k + 1) + '.</strong> ' + b.prompt + '</div>' +
+           selectHtml(qi, "b" + k, s.blankOrders[k]) + (fin ? mark(val(qi, "b" + k) === b.answer) : "") + '</div>';
+    });
+  }
+  h += '</div>';
+  return h;
+}
+
+function outcomeHtml(s) {
+  const v = s.v, t = s.q.qtype;
+  let h = '<div class="outcome">';
+  if (t === "multichoice") {
+    const ok = v.options.find(o => o.ok);
+    h += '<strong>Correct answer:</strong> ' + (v.as_code ? '<pre class="code" style="padding:6px 10px">' + esc(ok.text) + '</pre>' : ok.text);
+  } else if (t === "matching") {
+    h += '<strong>Correct matches:</strong><ul>' + v.items.map(it => '<li>' + it.text + ' → <strong>' + it.answer_html + '</strong></li>').join("") + '</ul>';
+  } else if (t === "cloze") {
+    h += '<strong>Correct answers:</strong><ol>' + v.blanks.map(b => '<li>' + esc(b.answer) + '</li>').join("") + '</ol>';
+  } else if (t === "gapselect") {
+    h += '<strong>Correct gaps:</strong> ' + v.gaps.map((g, i) => '[' + (i + 1) + '] <code>' + esc(g.answer) + '</code>').join(" · ");
+  }
+  if (v.explain) h += '<p style="margin:8px 0 0"><strong>Explanation:</strong> ' + v.explain + '</p>';
+  return h + '</div>';
+}
+
+function queBlock(s, qi) {
+  const g = grade(s, qi);
+  const st = state.finished ? (g === null ? "Not answered" : g === s.q.points ? "Correct" : g > 0 ? "Partially correct" : "Incorrect")
+                            : (g !== null ? "Answer saved" : "Not yet answered");
+  const pts = state.finished ? "Mark " + (g || 0).toFixed(2) + " out of " + s.q.points.toFixed(2) : "Marked out of " + s.q.points.toFixed(2);
+  return '<div class="que"><div class="info"><div class="no">Question <b>' + s.n + '</b></div><div>' + st + '</div><div>' + pts + '</div>' +
+    '<span class="flag" data-flag="' + qi + '">' + (state.flags[qi] ? "⚑ Flagged" : "⚐ Flag question") + '</span>' +
+    '</div><div class="content"><div class="formulation">' + questionHtml(s, qi) + '</div>' +
+    (state.finished ? outcomeHtml(s) : "") + '</div></div>';
+}
+
+function typesetMath() {
+  if (typeof renderMathInElement === "function") {
+    renderMathInElement(document.getElementById("main"), {
+      delimiters: [
+        {left: "$$", right: "$$", display: true},
+        {left: "$", right: "$", display: false}
+      ],
+      throwOnError: false
+    });
+  }
+}
+
+function render() {
+  const main = document.getElementById("main"), one = document.getElementById("onepage").checked || state.finished;
+  let h = "";
+  if (state.finished) {
+    let tot = 0, max = 0, btot = 0, bmax = 0;
+    state.qs.forEach((s, qi) => { const g = grade(s, qi) || 0; if (s.q.tier === "bonus") { btot += g; bmax += s.q.points; } else { tot += g; max += s.q.points; } });
+    const mins = Math.round((Date.now() - state.start) / 60000);
+    h += '<div class="reviewbox"><table><tr><td>Time taken</td><td>' + mins + ' min</td></tr>' +
+         '<tr><td>Core marks</td><td><b>' + tot.toFixed(2) + '</b> / ' + max.toFixed(2) + '</td></tr>' +
+         '<tr><td>Bonus</td><td>' + btot.toFixed(2) + ' / ' + bmax.toFixed(2) + ' (counted on top)</td></tr></table></div>';
+  }
+  let lastSec = null;
+  state.qs.forEach((s, qi) => {
+    if (!one && qi !== state.page) return;
+    const sec = TIER[s.q.tier];
+    if (one && sec !== lastSec) { h += '<div class="secthead">' + sec + '</div>'; lastSec = sec; }
+    if (!one) h += '<div class="secthead">' + sec + '</div>';
+    h += queBlock(s, qi);
+  });
+  if (!one) h += '<div class="pager"><button class="btn sec" id="prev"' + (state.page === 0 ? " disabled" : "") + '>Previous page</button>' +
+                 '<button class="btn" id="next">' + (state.page === state.qs.length - 1 ? "Finish attempt …" : "Next page") + '</button></div>';
+  main.innerHTML = h;
+  renderNav();
+  bind();
+  typesetMath();
+}
+
+function renderNav() {
+  const nav = document.getElementById("nav"); let h = "", last = null;
+  state.qs.forEach((s, qi) => {
+    if (s.q.tier === "bonus" && last !== "bonus") h += '<div class="navsec">Bonus</div>';
+    last = s.q.tier;
+    const g = grade(s, qi);
+    let cls = "navbtn";
+    if (state.finished) cls += g === s.q.points ? " r-ok" : g > 0 ? " r-part" : " r-bad";
+    else if (g !== null) cls += " answered";
+    if (!state.finished && !document.getElementById("onepage").checked && qi === state.page) cls += " current";
+    if (state.flags[qi]) cls += " flagged";
+    h += '<button class="' + cls + '" data-go="' + qi + '">' + s.n + '</button>';
+  });
+  nav.innerHTML = h;
+}
+
+function bind() {
+  document.querySelectorAll("[data-part]").forEach(el => {
+    el.addEventListener("change", () => { const k = key(el.dataset.q, el.dataset.part);
+      if (el.value === "") delete state.answers[k]; else state.answers[k] = el.value;
+      render(); });
+  });
+  document.querySelectorAll("[data-clear]").forEach(el => el.onclick = () => { delete state.answers[key(el.dataset.clear, "mc")]; render(); });
+  document.querySelectorAll("[data-flag]").forEach(el => el.onclick = () => { const i = el.dataset.flag; state.flags[i] = !state.flags[i]; render(); });
+  document.querySelectorAll("[data-go]").forEach(el => el.onclick = () => {
+    if (document.getElementById("onepage").checked || state.finished) {
+      const target = document.querySelectorAll(".que")[+el.dataset.go]; if (target) target.scrollIntoView({behavior: "smooth"});
+    } else { state.page = +el.dataset.go; render(); window.scrollTo(0, 0); }
+  });
+  const prev = document.getElementById("prev"), next = document.getElementById("next");
+  if (prev) prev.onclick = () => { state.page--; render(); window.scrollTo(0, 0); };
+  if (next) next.onclick = () => { if (state.page === state.qs.length - 1) finish(); else { state.page++; render(); window.scrollTo(0, 0); } };
+}
+
+function finish() {
+  const unanswered = state.qs.filter((s, qi) => grade(s, qi) === null).length;
+  if (!confirm("Submit all and check answers?" + (unanswered ? "\n" + unanswered + " question(s) not answered." : ""))) return;
+  state.finished = true; render(); window.scrollTo(0, 0);
+}
+
+setInterval(() => {
+  if (!state || state.finished) return;
+  const left = Math.max(0, 2700 - Math.floor((Date.now() - state.start) / 1000));
+  const m = Math.floor(left / 60), s = left % 60;
+  document.getElementById("timer").textContent = "Suggested time " + Math.floor(m / 60) + ":" + String(m % 60).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+}, 1000);
+
+document.getElementById("finishLink").onclick = finish;
+document.getElementById("restart").onclick = newAttempt;
+document.getElementById("onepage").onchange = () => render();
+window.addEventListener("DOMContentLoaded", () => { newAttempt(); });
+window.addEventListener("load", typesetMath);
+</script></body></html>
